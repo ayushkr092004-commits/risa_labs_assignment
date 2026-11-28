@@ -1,0 +1,8 @@
+{
+  "buildCommand": "node scripts/build.js",
+  "outputDirectory": "public",
+  "functions": {
+    "api/chat.js": { "maxDuration": 60 },
+    "api/store.js": { "maxDuration": 10 }
+  }
+}

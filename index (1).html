@@ -1,0 +1,1043 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.45 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Sponsorship Growth Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a command room. Left = the numbers and the work; right = the analyst you can question. Navy ink, saffron for the one thing that matters (cash). */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#F8FAFC; --ink:#0B1F3A; --ink-2:#44546B; --muted:#6B7A90; --line:#DCE2EA; --line-2:#EBEFF4;
+  --accent:#E07B12; --accent-soft:#FDF0E2; --navy:#0B1F3A; --navy-soft:#E7ECF4;
+  --good:#1D7F55; --good-soft:#E3F4EC; --warn:#B77A00; --warn-soft:#FBF1DC; --bad:#C0392F; --bad-soft:#FBE7E5; --info:#2F5BD3; --info-soft:#E8EEFC;
+  --chart-plan:#9AA8BB; --chart-grid:#E6EBF1;
+  --f-display:"Archivo",ui-sans-serif,system-ui,sans-serif; --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1320; --surface:#131C2B; --surface-2:#18233A; --ink:#E8EDF5; --ink-2:#B9C4D6; --muted:#8796AD; --line:#263247; --line-2:#1E293B;
+  --accent:#F2994A; --accent-soft:#3A2814; --navy:#9DB6E8; --navy-soft:#1C2A45;
+  --good:#4CC38A; --good-soft:#123326; --warn:#E0B44C; --warn-soft:#3A2E10; --bad:#F07167; --bad-soft:#3D1A18; --info:#7EA2F5; --info-soft:#1A2648;
+  --chart-plan:#5C6C85; --chart-grid:#223049; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0C1320; --surface:#131C2B; --surface-2:#18233A; --ink:#E8EDF5; --ink-2:#B9C4D6; --muted:#8796AD; --line:#263247; --line-2:#1E293B;
+  --accent:#F2994A; --accent-soft:#3A2814; --navy:#9DB6E8; --navy-soft:#1C2A45;
+  --good:#4CC38A; --good-soft:#123326; --warn:#E0B44C; --warn-soft:#3A2E10; --bad:#F07167; --bad-soft:#3D1A18; --info:#7EA2F5; --info-soft:#1A2648;
+  --chart-plan:#5C6C85; --chart-grid:#223049; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--navy);display:grid;place-items:center;color:var(--surface);font-family:var(--f-display);font-weight:800;font-size:13px;flex:none}
+.brand h1{font-family:var(--f-display);font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface-2)}
+.seg button{border:0;background:transparent;padding:6px 11px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface)}
+.ctrl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.ctrl input,.ctrl select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--surface);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:500;background:var(--navy-soft);color:var(--ink-2);white-space:nowrap}
+.chip.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.good{background:var(--good-soft);color:var(--good)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.info{background:var(--info-soft);color:var(--info)} .chip.acc{background:var(--accent-soft);color:var(--accent)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav.tabs button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--navy-soft);color:var(--ink);font-weight:600}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));align-items:start}
+main{min-width:0;display:grid;gap:16px}
+.banner{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 14px;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+.banner.sim{border-color:var(--warn);background:var(--warn-soft);color:var(--ink)}
+.banner b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:4px;min-width:0}
+.kpi .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.kpi .val{font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--ink-2)}
+.kpi.hero{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.kpi .bar{height:5px;background:var(--line-2);border-radius:3px;overflow:hidden;margin-top:2px}
+.kpi .bar i{display:block;height:100%;background:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.card>h2,.card-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line-2);margin:0}
+.card h2{font-family:var(--f-display);font-size:15px;font-weight:700;margin:0}
+.card .hint{font-size:12px;color:var(--muted);font-weight:400}
+.card-b{padding:12px 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:middle;white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:var(--surface-2);position:sticky;top:0}
+td.r,th.r{text-align:right}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--surface-2)}
+td.wrap{white-space:normal;min-width:220px}
+.rag{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
+.rag.g{background:var(--good)} .rag.a{background:var(--warn)} .rag.r{background:var(--bad)} .rag.n{background:var(--line)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:500}
+.btn:hover{background:var(--surface-2)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:var(--surface)}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:3px 8px;font-size:12px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.alerts{display:grid;gap:8px}
+.alert{display:grid;grid-template-columns:6px 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:9px;padding:10px 12px 10px 0;background:var(--surface)}
+.alert .stripe{align-self:stretch;border-radius:0 4px 4px 0;background:var(--warn)}
+.alert.bad .stripe{background:var(--bad)} .alert.info .stripe{background:var(--info)}
+.alert b{display:block;font-size:13.5px} .alert p{margin:2px 0 0;font-size:12.5px;color:var(--ink-2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters select,.filters input{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--surface);font-size:13px;max-width:100%}
+.heat td{text-align:center;font-family:var(--f-mono)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);padding:0 14px 12px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.funnel{display:grid;gap:6px}
+.funnel .row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:13px}
+.funnel .bar{height:18px;background:var(--line-2);border-radius:4px;overflow:hidden}
+.funnel .bar i{display:block;height:100%;background:var(--navy);opacity:.85}
+.funnel .row.cash .bar i{background:var(--accent);opacity:1}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.pill-sel{border:1px solid var(--line);border-radius:7px;padding:3px 6px;background:var(--surface);font-size:12.5px}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:1fr min(460px,100%);background:rgba(10,18,32,.35)}
+.drawer[hidden]{display:none}
+.drawer .panel{background:var(--surface);border-left:1px solid var(--line);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;align-content:start}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
+.form input,.form select,.form textarea{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--surface);font-size:13.5px;color:var(--ink)}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* copilot */
+aside.copilot{position:sticky;top:calc(env(safe-area-inset-top,0px) + 112px);height:calc(100vh - 128px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.cp-h{padding:12px 14px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:8px}
+.cp-h h2{font-family:var(--f-display);font-size:15px;margin:0}
+.cp-msgs{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.msg{border-radius:10px;padding:9px 11px;font-size:13.5px;max-width:100%;overflow-wrap:anywhere}
+.msg.user{background:var(--navy);color:var(--surface);justify-self:end;max-width:88%}
+.msg.bot{background:var(--surface-2);border:1px solid var(--line-2)}
+.msg.bot p{margin:0 0 6px} .msg.bot p:last-child{margin:0}
+.msg.bot ul{margin:4px 0 6px;padding-left:18px}
+.msg.bot table{font-size:12px;margin:6px 0} .msg.bot th,.msg.bot td{padding:4px 6px;white-space:normal}
+.msg.bot code{font-family:var(--f-mono);font-size:12px;background:var(--line-2);padding:0 3px;border-radius:3px}
+.msg .tools{font-size:11.5px;color:var(--muted);margin-top:6px;border-top:1px dashed var(--line);padding-top:5px}
+.msg.sys{font-size:12px;color:var(--muted);text-align:center;background:transparent;padding:2px}
+.proposal{border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font-size:13px}
+.proposal .ttl{font-weight:600}
+.proposal .acts{display:flex;gap:6px}
+.cp-sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.cp-sugg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink-2)}
+.cp-in{border-top:1px solid var(--line-2);padding:10px;display:grid;grid-template-columns:1fr auto;gap:8px}
+.cp-in textarea{resize:none;border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:42px;max-height:120px;background:var(--surface)}
+.fab{display:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--navy);color:var(--surface);padding:8px 14px;border-radius:9px;font-size:13px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast[hidden]{display:none}
+.confirm-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bad-soft);border:1px solid var(--bad);border-radius:9px;padding:8px 10px;font-size:13px}
+@media (max-width: 1100px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside.copilot{position:fixed;z-index:40;top:auto;bottom:0;left:0;right:0;height:min(78vh,640px);border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(105%);transition:transform .2s ease}
+  aside.copilot.open{transform:none}
+  .fab{display:inline-flex;position:fixed;z-index:35;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:999px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+}
+@media (max-width: 560px){ .funnel .row{grid-template-columns:110px 1fr 56px} .kpi .val{font-size:20px} .form .row2{grid-template-columns:1fr} }
+@media (prefers-reduced-motion: reduce){ aside.copilot{transition:none} }
+</style>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand"><div class="brand-mark">SG</div><div style="min-width:0"><h1>Sponsorship Growth Center</h1><small id="subtitle">Challenge B · Delhi · cash in the bank before the festival</small></div></div>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="Workspace">
+      <button id="ws2027" aria-pressed="true">2027 Delhi plan (simulated)</button>
+      <button id="ws2025" aria-pressed="false">2025 source data</button>
+    </div>
+    <div class="ctrl" id="asofCtrl"><label for="asof">As of</label><input type="date" id="asof"></div>
+    <span class="chip dot" id="storeChip">Connecting…</span>
+    <button class="btn sm" id="resetBtn" title="Remove all data edits and return to the original datasets">Reset edits</button>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+
+<div class="shell">
+  <main id="main"><div class="empty">Loading data…</div></main>
+  <aside class="copilot" id="copilot" aria-label="AI growth analyst">
+    <div class="cp-h"><h2>Growth Analyst</h2><span class="chip info" id="cpWs">2027</span><div class="spacer"></div><button class="btn sm ghost" id="cpClear" title="Start a new conversation">New chat</button><button class="btn sm ghost fab-close" id="cpClose" hidden>Close</button></div>
+    <div class="cp-msgs" id="cpMsgs"></div>
+    <div class="cp-sugg" id="cpSugg"></div>
+    <form class="cp-in" id="cpForm"><textarea id="cpInput" rows="2" placeholder="Ask about targets, bottlenecks, what to do next…"></textarea><div style="display:grid;gap:6px"><button class="btn pri" id="cpSend" type="submit">Ask</button><button class="btn sm" id="cpStop" type="button" hidden>Stop</button></div></form>
+  </aside>
+</div>
+<button class="btn acc fab" id="fab">Ask the analyst</button>
+<div class="drawer" id="drawer" hidden><div data-close></div><div class="panel" id="drawerPanel"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+"use strict";
+/* ================= utilities ================= */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const trim0 = s => s.replace(/\.?0+$/,"");
+const inr = n => { n = Number(n)||0; const a=Math.abs(n); if(a>=1e7) return "₹"+trim0((n/1e7).toFixed(2))+"Cr"; if(a>=1e5) return "₹"+trim0((n/1e5).toFixed(a>=1e6?1:2))+"L"; if(a>=1e3) return "₹"+(n/1e3).toFixed(0)+"k"; return "₹"+Math.round(n); };
+const inrFull = n => "₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+const pct = (a,b) => b ? Math.round(a/b*1000)/10 : 0;
+const pctS = (a,b) => b ? (Math.round(a/b*1000)/10)+"%" : "–";
+const sum = (arr,f) => arr.reduce((s,x)=>s+(Number(f?f(x):x)||0),0);
+const groupBy = (arr,f) => arr.reduce((m,x)=>{const k=f(x); (m[k]=m[k]||[]).push(x); return m;},{});
+const dayDiff = (a,b) => Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const addDays = (d,n) => new Date(Date.parse(d+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const fmtDate = d => { if(!d) return "–"; const m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; return Number(d.slice(8,10))+" "+m.at(Number(d.slice(5,7))-1)+" "+d.slice(2,4); };
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2600); }
+const uid = p => p+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ================= state ================= */
+const S = { ws:"2027", tab:"overview", asof2025:"2025-04-20", src:null, sim:null, filters:{} };
+const COLS = ["oppVersions","tasks","campaignOv","sponsorOv"];
+const IN_CLAUDE = !!(window.claude && window.claude.use);
+const Store = {
+  mode:"local", db:null, data:{oppVersions:{},tasks:{},campaignOv:{},sponsorOv:{}}, canWrite:true,
+  async init(){
+    this.loadLocal();
+    try{
+      const db = window.claude?.use ? await window.claude.use("db") : null;
+      if(db){
+        this.db=db; this.mode="db"; let pending=COLS.length;
+        const timer=setTimeout(()=>{ setChip("Saved data slow to load","warn"); },10000);
+        for(const c of COLS){
+          db.collection(c).onSnapshot(snap=>{
+            const o={}; for(const d of snap.docs){ o[d.id]={...d.data()}; }
+            this.data[c]=o;
+            if(!snap.metadata.fromCache && pending>0){ pending--; if(!pending){ clearTimeout(timer); setChip("Saved to shared store","good"); } }
+            scheduleRender();
+          }, e=>{ setChip("Store error: "+e.code,"bad"); });
+        }
+        try{ const u=await window.claude.use("user"); const ok=u? await u.can("data.write") : null; if(ok===false){ this.canWrite=false; setChip("View only: edits disabled","warn"); } }catch(e){}
+        return;
+      }
+    }catch(e){}
+    if(!IN_CLAUDE){
+      try{
+        const r=await fetch("api/store",{cache:"no-store"}); const j=r.ok? await r.json() : null;
+        if(j&&j.configured){ this.mode="api"; this.applyRemote(j.data); setChip("Saved to shared store","good");
+          setInterval(()=>{ if(document.visibilityState==="visible" && !this._writing) this.pull(); },15000); return; }
+      }catch(e){}
+    }
+    setChip("Saved in this browser only","warn");
+  },
+  applyRemote(data){ for(const c of COLS) this.data[c]=(data&&data[c])||{}; scheduleRender(); },
+  async pull(){ try{ const r=await fetch("api/store",{cache:"no-store"}); if(r.ok){ const j=await r.json(); if(j.configured) this.applyRemote(j.data); } }catch(e){} },
+  async api(method,col,id,obj){
+    this._writing=(this._writing||0)+1;
+    try{ const r=await fetch("api/store",{method,headers:{"content-type":"application/json"},body:JSON.stringify({col,id,data:obj})}); if(!r.ok) throw new Error((await r.text()).slice(0,120)); return true; }
+    catch(e){ toast("Save failed: "+e.message); return false; } finally{ this._writing--; }
+  },
+  loadLocal(){ try{ const raw=localStorage.getItem("sgc-store"); if(raw){ const o=JSON.parse(raw); for(const c of COLS) this.data[c]=o[c]||{}; } }catch(e){} },
+  saveLocal(){ try{ localStorage.setItem("sgc-store",JSON.stringify(this.data)); }catch(e){} },
+  async set(col,id,obj){
+    if(!this.canWrite){ toast("You have view-only access; changes are not saved."); return false; }
+    this.data[col]={...this.data[col],[id]:obj};
+    if(this.mode==="db"){ try{ await this.db.collection(col).doc(id).set(obj); }catch(e){ toast("Save failed ("+(e.code||"error")+")"); if(e.code==="invalid_argument") this.canWrite=false; return false; } }
+    else if(this.mode==="api"){ if(!(await this.api("POST",col,id,obj))) return false; }
+    else this.saveLocal();
+    scheduleRender(); return true;
+  },
+  async del(col,id){
+    const o={...this.data[col]}; delete o[id]; this.data[col]=o;
+    if(this.mode==="db"){ try{ await this.db.collection(col).doc(id).delete(); }catch(e){ toast("Delete failed"); return false; } }
+    else if(this.mode==="api"){ if(!(await this.api("DELETE",col,id))) return false; }
+    else this.saveLocal();
+    scheduleRender(); return true;
+  },
+  async resetEdits(){ for(const c of ["oppVersions","campaignOv","sponsorOv"]) for(const id of Object.keys(this.data[c])) await this.del(c,id); }
+};
+function setChip(t,cls){ const c=$("#storeChip"); c.textContent=t; c.className="chip dot "+(cls||""); }
+let _rq=false; function scheduleRender(){ if(_rq) return; _rq=true; requestAnimationFrame(()=>{ _rq=false; render(); }); }
+
+/* ================= 2025 engine (as-of, no leakage) ================= */
+const STAGES25=["prospecting","contacted","proposal_sent","negotiating","partner_confirmed","lost","withdrawn"];
+const OPEN25=["prospecting","contacted","proposal_sent","negotiating"];
+const P25={prospecting:.1,contacted:.2,proposal_sent:.35,negotiating:.6,partner_confirmed:1,lost:0,withdrawn:0};
+const E25 = {
+  cut(d){ return d+"T23:59:59"; },
+  oppHist(){ return S.src.opp_history.concat(Object.values(Store.data.oppVersions)); },
+  latestOpps(asof){
+    const c=this.cut(asof), m={};
+    for(const h of this.oppHist()){ if(h.effective_at>c) continue; const p=m[h.opportunity_id]; if(!p || h.effective_at>p.effective_at || (h.effective_at===p.effective_at && h.history_id>p.history_id)) m[h.opportunity_id]=h; }
+    const O=Object.fromEntries(S.src.opportunities.map(o=>[o.opportunity_id,o])), B=this.brandMap();
+    return Object.values(m).map(h=>{ const o=O[h.opportunity_id]||{}; const b=B[h.brand_id]||{}; return {...h, opportunity_name:o.opportunity_name, support_type:o.support_type, sponsor_campaign_id:o.sponsor_campaign_id, campaign_name:this.campName(o.sponsor_campaign_id), created_at:o.created_at, brand_name:b.brand_name, industry:b.industry, days_in_stage:dayDiff(h.effective_at.slice(0,10),asof), edited:String(h.history_id).startsWith("EDIT")}; });
+  },
+  latestQual(asof){ const c=this.cut(asof), m={}; for(const q of S.src.qualification){ if(q.effective_at>c) continue; const p=m[q.brand_id]; if(!p||q.effective_at>p.effective_at) m[q.brand_id]=q; } return m; },
+  target(asof){ const c=this.cut(asof); let t=null; for(const x of S.src.targets) if(x.effective_at<=c && (!t||x.effective_at>t.effective_at)) t=x; return t; },
+  brandMap(){ return this._bm||(this._bm=Object.fromEntries(S.src.brands.map(b=>[b.brand_id,b]))); },
+  campName(id){ return (S.src.campaigns.find(c=>c.sponsor_campaign_id===id)||{}).campaign_name||id; },
+  inter(asof){ const c=this.cut(asof); return S.src.interactions.filter(i=>i.occurred_at<=c); },
+  disp(rows){
+    const o=new Set(rows.map(r=>r.outcome));
+    if(o.has("do_not_contact")) return "Do not contact"; if(o.has("attended")) return "Meeting held"; if(o.has("scheduled")) return "Meeting booked";
+    if(o.has("positive")||o.has("introduced")||o.has("interest_submitted")) return "Connected: interested";
+    if(o.has("neutral")) return "Connected: call back later"; if(o.has("not_interested")) return "Connected: not interested";
+    if(o.has("wrong_contact")) return "Wrong contact or bounced"; return "No response";
+  },
+  connected(d){ return !["No response","Wrong contact or bounced","Not attempted"].includes(d); },
+  brandDispositions(asof){ const g=groupBy(this.inter(asof),i=>i.brand_id); const out={}; for(const [b,rows] of Object.entries(g)) out[b]=this.disp(rows); return out; },
+  kpis(asof){
+    const opps=this.latestOpps(asof), q=this.latestQual(asof), t=this.target(asof);
+    const conf=opps.filter(o=>o.stage==="partner_confirmed"), open=opps.filter(o=>OPEN25.includes(o.stage)), closed=opps.filter(o=>["partner_confirmed","lost","withdrawn"].includes(o.stage));
+    const disp=this.brandDispositions(asof), touched=Object.keys(disp).length, conn=Object.values(disp).filter(d=>this.connected(d)).length;
+    const qualified=Object.values(q).filter(x=>x.qualification_status==="qualified").length;
+    return { as_of:asof, target_version:t?.target_version||null, confirmed_goal:t?.confirmed_partnerships_goal??null, qualified_goal:t?.qualified_brands_goal??null,
+      confirmed_partnerships:conf.length, confirmed_value_inr:sum(conf,o=>o.confirmed_value_inr), confirmed_cash_type_inr:sum(conf.filter(o=>o.support_type==="cash"),o=>o.confirmed_value_inr), confirmed_in_kind_inr:sum(conf.filter(o=>o.support_type!=="cash"),o=>o.confirmed_value_inr),
+      gap_to_confirmed_goal: t? Math.max(0,t.confirmed_partnerships_goal-conf.length):null, qualified_brands:qualified, gap_to_qualified_goal: t? Math.max(0,t.qualified_brands_goal-qualified):null,
+      open_opportunities:open.length, open_pipeline_inr:sum(open,o=>o.proposed_value_inr), weighted_pipeline_inr:Math.round(sum(open,o=>o.proposed_value_inr*P25[o.stage])),
+      lost:opps.filter(o=>o.stage==="lost").length, withdrawn:opps.filter(o=>o.stage==="withdrawn").length, win_rate_closed_pct:pct(conf.length,closed.length), opportunities_total:opps.length,
+      brands_touched:touched, brands_contacted:conn, pct_contacted:pct(conn,touched), meetings_held_brands:Object.values(disp).filter(d=>d==="Meeting held").length, opt_outs:Object.values(disp).filter(d=>d==="Do not contact").length,
+      cash_collected_inr:null, cash_note:"Not in dataset: no bank-receipt field. confirmed_value_inr is not cash." };
+  },
+  campaigns(asof){
+    const opps=this.latestOpps(asof), q=this.latestQual(asof), inter=this.inter(asof), ov=Store.data.campaignOv;
+    return S.src.campaigns.map(c=>{
+      const id=c.sponsor_campaign_id, ii=inter.filter(i=>i.sponsor_campaign_id===id), byB=groupBy(ii,i=>i.brand_id);
+      const disps=Object.values(byB).map(r=>this.disp(r)), touched=disps.length, conn=disps.filter(d=>this.connected(d)).length;
+      const attempts=new Set(ii.filter(i=>!i.origin_interaction_id).map(i=>i.attempt_id)).size;
+      const op=opps.filter(o=>o.sponsor_campaign_id===id), cf=op.filter(o=>o.stage==="partner_confirmed"), cl=op.filter(o=>["partner_confirmed","lost","withdrawn"].includes(o.stage)), opn=op.filter(o=>OPEN25.includes(o.stage));
+      const qual=Object.values(q).filter(x=>x.sponsor_campaign_id===id && x.qualification_status==="qualified").length;
+      const wr=pct(cf.length,cl.length);
+      let rag = op.length>=10 && cf.length===0 ? "r" : (wr>=60? "g" : (cl.length? "a":"n"));
+      return { id, campaign:c.campaign_name, channel:c.channel, owner:c.owner_name, brands_touched:touched, attempts, pct_contacted:pct(conn,touched), meetings_held:disps.filter(d=>d==="Meeting held").length,
+        qualified_brands:qual, opportunities:op.length, confirmed:cf.length, lost_or_withdrawn:cl.length-cf.length, open:opn.length, win_rate_pct:wr, confirmed_value_inr:sum(cf,o=>o.confirmed_value_inr), open_pipeline_inr:sum(opn,o=>o.proposed_value_inr),
+        rag, status:ov[id]?.status||"Live", notes:ov[id]?.notes||"" };
+    });
+  },
+  alerts(asof){
+    const opps=this.latestOpps(asof), out=[];
+    const open=opps.filter(o=>OPEN25.includes(o.stage));
+    const g=groupBy(open,o=>o.industry+"|"+o.stage);
+    for(const [k,rows] of Object.entries(g)){ const st=rows.filter(r=>r.days_in_stage>14); if(st.length>=3){ const [ind,stage]=k.split("|"); out.push({sev:"bad",kind:"Stage stall",title:`${st.length} ${ind} deals stuck in ${stage.replace("_"," ")} for over 14 days`,detail:`${inr(sum(st,r=>r.proposed_value_inr))} at stake; oldest ${Math.max(...st.map(r=>r.days_in_stage))} days. Same-sector, same-stage stall points to a package or price problem.`,link:ind}); } }
+    for(const c of this.campaigns(asof)) if(c.rag==="r") out.push({sev:"bad",kind:"Channel zero",title:`${c.campaign}: ${c.opportunities} opportunities, 0 confirmed`,detail:`${inr(c.open_pipeline_inr)} still open. Consider capping effort or moving its leads to a warm route.`});
+    const lost=opps.filter(o=>o.stage==="lost"), lg=groupBy(lost,o=>o.industry+"|"+o.proposed_value_inr);
+    for(const [k,rows] of Object.entries(lg)) if(rows.length>=3){ const [ind,v]=k.split("|"); out.push({sev:"warn",kind:"Price mismatch",title:`${rows.length} ${ind} deals lost at ${inr(v)}`,detail:"No loss-reason field exists, so price is a hypothesis to test, not a fact."}); }
+    const hist=this.oppHist().filter(h=>h.effective_at<=this.cut(asof));
+    const everConf=new Set(hist.filter(h=>h.stage==="partner_confirmed").map(h=>h.opportunity_id));
+    for(const o of opps) if(everConf.has(o.opportunity_id) && o.stage!=="partner_confirmed") out.push({sev:"warn",kind:"Post-signature loss",title:`${o.brand_name} was confirmed, now ${o.stage}`,detail:`${inr(o.proposed_value_inr)} left the confirmed total. Confirmed is not cash.`});
+    const k=this.kpis(asof); if(k.confirmed_goal!=null && k.gap_to_confirmed_goal>0) out.push({sev:"info",kind:"Target gap",title:`${k.gap_to_confirmed_goal} partnerships short of the ${k.target_version} goal (${k.confirmed_goal})`,detail:`Weighted open pipeline ${inr(k.weighted_pipeline_inr)} across ${k.open_opportunities} open deals.`});
+    return out;
+  }
+};
+
+/* ================= 2027 engine (simulated) ================= */
+const STATUS27=["New","Attempting","Connected","Meeting held","Proposal sent","Negotiating","Committed","Won","Lost","Deferred to next year","Do not contact"];
+const OPEN27=["Connected","Meeting held","Proposal sent","Negotiating","Committed"];
+const DISP27=["Not attempted","No response","Wrong contact or bounced","Connected: not interested","Connected: call back later","Connected: interested","Meeting booked","Meeting held","Do not contact"];
+const QUAL=["A","B","C","D"];
+const MOU27=["Not started","Draft sent","Sponsor legal review","Redlines open","Signed by sponsor","Executed by both","PO or work order issued"];
+const PAY27=["Not invoiced","Invoiced, not due","Due","Overdue","Part paid","Paid in full","Written off"];
+const COLLECT={"PSU":.7,"Banks & BFSI":.75,"Hot-unfinished":.8,"Cold new":.8};
+const E27 = {
+  get asof(){ return S.sim.meta.as_of; },
+  sponsors(){
+    const ov=Store.data.sponsorOv;
+    return S.sim.sponsors.map(r=>{ const o=ov[r.id]; const x=o? {...r,...o.fields, edited:true} : {...r}; x.payment_status=this.payStatus(x); x.cash_value_inr=Math.round((x.ask||0)*(x.cash_share??1)); return x; });
+  },
+  payStatus(x){
+    if(x.payment_status==="Written off") return "Written off";
+    const inv=Number(x.invoice_inr)||0, rec=Number(x.received_inr)||0;
+    if(!inv) return "Not invoiced"; if(rec>=inv) return "Paid in full"; if(rec>0) return "Part paid";
+    if(x.due_date && x.due_date<this.asof) return "Overdue"; if(x.due_date && dayDiff(this.asof,x.due_date)<=3) return "Due"; return "Invoiced, not due";
+  },
+  P(x){ const p=S.sim.model.stage_probability[x.status]??0; const q=x.quality? S.sim.model.quality_multiplier[x.quality] : 1; const t=(x.segment==="PSU" && !["Committed","Won"].includes(x.status))? (S.sim.model.psu_time_factor??1) : 1; return Math.min(.95,p*q*t); },
+  thresholdCheck(e, rs){
+    const won=rs.filter(r=>r.status==="Won").length, com=rs.filter(r=>r.status==="Committed").length, touched=rs.filter(r=>r.first_touch).length, met=rs.filter(r=>r.meeting_date).length, props=rs.filter(r=>r.proposal_date).length;
+    const stuckSector=Object.values(groupBy(rs.filter(r=>OPEN27.includes(r.status)&&r.stage_since&&dayDiff(r.stage_since,this.asof)>14&&r.status!=="Connected"),r=>r.sector+"|"+r.status)).some(g=>g.length>=3);
+    switch(e.id){
+      case "E1": { const m=pct(met,rs.length); return m>=50&&won>=5? {rag:"g",text:`Met ${m}% of Hot leads, ${won} signed: scale (upsell a tier, ask for referrals)`} : m<30? {rag:"r",text:`Only ${m}% met: change owner / resend branding report`} : {rag:"a",text:`${m}% met, ${won} signed: below the scale bar`}; }
+      case "E2": return won+com>=3? {rag:"g",text:`${won+com} PSUs committed or won: scale, open title-slot pitch`} : {rag:"r",text:`${won+com} PSUs committed or won by W-7 vs threshold 3: change route (alumni insiders, ask ₹1-1.5L)`};
+      case "E3": { const wr=pct(won,won+rs.filter(r=>["Lost","Deferred to next year"].includes(r.status)).length); return won+com>=3? {rag:"g",text:`${won} won + ${com} committed; win rate ${wr}%`} : {rag:"a",text:`${won+com} banks committed or won: below 3`}; }
+      case "E4": { const c=pct(met,touched); return c>=50? {rag:"g",text:`Intro → meeting ${c}%: scale (second meetup)`} : c>=35? {rag:"a",text:`Intro → meeting ${c}%: below 50%`} : {rag:"r",text:`Intro → meeting ${c}%: personal calls from alumni cell`}; }
+      case "E5": return stuckSector? {rag:"a",text:"3+ deals of one sector stuck >14 days: switch to standard package / price"} : {rag:"g",text:"No sector stall"};
+      case "E6": return won===0&&props>=10? {rag:"r",text:`0 wins from ${props} proposals: stop or cap`} : won===0? {rag:"a",text:`0 wins so far (${props} proposals)`} : {rag:"g",text:`${won} wins`};
+    }
+    return {rag:"n",text:""};
+  },
+  collect(x){ return COLLECT[x.segment]??.85; },
+  connected(d){ return d && !["Not attempted","No response","Wrong contact or bounced"].includes(d); },
+  kpis(){
+    const R=this.sponsors(), won=R.filter(r=>r.status==="Won"), open=R.filter(r=>OPEN27.includes(r.status));
+    const cash=sum(R,r=>r.received_inr), signed=sum(won,r=>r.cash_value_inr);
+    const wonOutstanding=sum(won,r=>Math.max(0,r.cash_value_inr-(r.received_inr||0))*this.collect(r));
+    const weighted=sum(open,r=>r.cash_value_inr*this.P(r)), weightedCollect=sum(open,r=>r.cash_value_inr*this.P(r)*this.collect(r));
+    const target=S.sim.model.base_cash_inr, wk=this.weekRow(this.asof);
+    const touched=R.filter(r=>r.first_touch), conn=touched.filter(r=>this.connected(r.disposition));
+    const ab=conn.filter(r=>r.quality==="A"||r.quality==="B");
+    const overdue=R.filter(r=>r.payment_status==="Overdue");
+    return { as_of:this.asof, simulated:true, cash_collected_inr:cash, plan_cash_to_date_inr:wk?.plan_cash_cum_inr??null, cash_vs_plan_pct:wk? pct(cash,wk.plan_cash_cum_inr):null,
+      cash_target_base_inr:target, cash_target_stretch_inr:S.sim.model.stretch_cash_inr, pct_of_target:pct(cash,target),
+      signed_cash_value_inr:signed, plan_signed_to_date_inr:wk?.plan_signed_cum_inr??null, deals_won:won.length, committed_deals:R.filter(r=>r.status==="Committed").length,
+      weighted_open_pipeline_inr:Math.round(weighted), projected_cash_at_cutoff_inr:Math.round(cash+wonOutstanding+weightedCollect), coverage_ratio: Math.round(weighted/Math.max(1,target-cash)*100)/100,
+      won_not_invoiced:won.filter(r=>r.cash_value_inr>0 && !(Number(r.invoice_inr)>0)).length, overdue_invoices:overdue.length, overdue_inr:sum(overdue,r=>(r.invoice_inr||0)-(r.received_inr||0)),
+      leads_total:R.length, leads_touched:touched.length, pct_contacted:pct(conn.length,touched.length), pct_quality_AB_of_contacted:pct(ab.length,conn.length),
+      days_to_cutoff:dayDiff(this.asof,S.sim.meta.cash_cutoff), budget_spent_inr:sum(this.engines(),e=>e.spent_inr), budget_total_inr:S.sim.budget_total_inr };
+  },
+  weekRow(d){ return S.sim.weeks.find(w=>d>=w.start && d<=w.end) || null; },
+  weeks(){
+    const R=this.sponsors(); const inW=(d,w)=>d && d>=w.start && d<=w.end;
+    return S.sim.weeks.map(w=>{
+      const past = w.start<=this.asof;
+      const end = w.end<this.asof? w.end : this.asof;
+      const a = past ? { act_touches:R.filter(r=>inW(r.first_touch,w)).length, act_meetings:R.filter(r=>inW(r.meeting_date,w)).length, act_proposals:R.filter(r=>inW(r.proposal_date,w)).length,
+        act_signed_cum_inr:sum(R.filter(r=>r.mou_date && r.mou_date<=end && r.status==="Won"),r=>r.cash_value_inr), act_cash_cum_inr:sum(R.filter(r=>r.received_date && r.received_date<=end),r=>r.received_inr) } : {};
+      return {...w, ...a, is_past:past, is_current: w.start<=this.asof && w.end>=this.asof};
+    });
+  },
+  engines(){
+    const R=this.sponsors(), ov=Store.data.campaignOv;
+    return S.sim.engines.map(e=>{
+      const rs=R.filter(r=>r.engine===e.id), touched=rs.filter(r=>r.first_touch), conn=touched.filter(r=>this.connected(r.disposition));
+      const won=rs.filter(r=>r.status==="Won"), open=rs.filter(r=>OPEN27.includes(r.status)), lost=rs.filter(r=>["Lost","Deferred to next year"].includes(r.status));
+      const cash=sum(rs,r=>r.received_inr), proj=cash+sum(won,r=>Math.max(0,r.cash_value_inr-(r.received_inr||0))*this.collect(r))+sum(open,r=>r.cash_value_inr*this.P(r)*this.collect(r));
+      const ratio=proj/e.target_cash_inr; const projRag= ratio>=.9?"g":(ratio>=.7?"a":"r");
+      const tc=this.thresholdCheck(e,rs), order={r:0,a:1,g:2,n:3}; const rag= order[tc.rag]<order[projRag]? tc.rag : projRag;
+      const stuck=open.filter(r=>r.stage_since && dayDiff(r.stage_since,this.asof)>14);
+      return {...e, projection_rag:projRag, threshold_check:tc.text, threshold_rag:tc.rag, status:ov[e.id]?.status||e.status, notes:ov[e.id]?.notes||"", spent_inr:ov[e.id]?.spent_inr??e.spent_inr, leads:rs.length, touched:touched.length, pct_contacted:pct(conn.length,touched.length),
+        pct_quality_AB:pct(conn.filter(r=>r.quality==="A"||r.quality==="B").length,conn.length), meetings:rs.filter(r=>r.meeting_date).length, proposals:rs.filter(r=>r.proposal_date).length,
+        committed:rs.filter(r=>r.status==="Committed").length, won:won.length, lost_or_deferred:lost.length, win_rate_pct:pct(won.length,won.length+lost.length), signed_inr:sum(won,r=>r.cash_value_inr), cash_inr:cash,
+        projected_cash_inr:Math.round(proj), projection_vs_target_pct:Math.round(ratio*1000)/10, rag, stuck_over_14d:stuck.length, cash_per_rupee_spent: e.spent_inr? Math.round(cash/(ov[e.id]?.spent_inr??e.spent_inr)*10)/10 : null };
+    });
+  },
+  tiers(){ const R=this.sponsors(); return S.sim.tiers.map(t=>{ const sold=R.filter(r=>r.tier===t.tier && r.status==="Won").length, hold=R.filter(r=>r.tier===t.tier && r.status==="Committed").length; return {...t, sold, on_hold:hold, left:Math.max(0,t.slots-sold-hold)}; }); },
+  alerts(){
+    const R=this.sponsors(), out=[], k=this.kpis(), a=this.asof;
+    for(const e of this.engines()) if(e.rag==="r") out.push({sev:"bad",kind:"Engine off track",title:`${e.name}: ${e.threshold_check}`,detail:`Projected ${inr(e.projected_cash_inr)} vs target ${inr(e.target_cash_inr)} (${e.projection_vs_target_pct}%). ${e.won} won, ${e.committed} committed, ${e.stuck_over_14d} deals stuck >14 days.`,engine:e.id});
+    const won=R.filter(r=>r.status==="Won"&&r.cash_value_inr>0&&!(Number(r.invoice_inr)>0)); if(won.length) out.push({sev:"bad",kind:"Collection risk",title:`${won.length} won deals have no invoice`,detail:`${inr(sum(won,r=>r.cash_value_inr))} cannot be collected until invoiced: ${won.map(r=>r.name).slice(0,4).join(", ")}.`});
+    const od=R.filter(r=>r.payment_status==="Overdue"); if(od.length) out.push({sev:"bad",kind:"Overdue",title:`${od.length} invoices overdue, ${inr(sum(od,r=>r.invoice_inr-r.received_inr))}`,detail:od.map(r=>`${r.name} (due ${fmtDate(r.due_date)})`).join("; ")});
+    const cm=R.filter(r=>r.status==="Committed" && r.committed_date && dayDiff(r.committed_date,a)>7); if(cm.length) out.push({sev:"warn",kind:"MOU delay",title:`${cm.length} committed deals without an executed MOU for over 7 days`,detail:cm.map(r=>`${r.name}: ${r.mou_status}`).slice(0,5).join("; ")});
+    const open=R.filter(r=>OPEN27.includes(r.status)&&r.status!=="Connected"&&r.stage_since&&dayDiff(r.stage_since,a)>14), g=groupBy(open,r=>r.sector+"|"+r.status);
+    const stalls=Object.entries(g).filter(([,rows])=>rows.length>=3).map(([kk,rows])=>{ const [sec,st]=kk.split("|"); return {sec,st,rows,v:sum(rows,r=>r.cash_value_inr)}; }).sort((x,y)=>y.v-x.v);
+    for(const s of stalls.slice(0,4)) out.push({sev:"warn",kind:"Stage stall",title:`${s.rows.length} ${s.sec} deals stuck in ${s.st} for over 14 days`,detail:`${inr(s.v)} at stake. Owners: ${[...new Set(s.rows.map(r=>r.owner))].join(", ")}.`});
+    if(stalls.length>4) out.push({sev:"info",kind:"Stage stall",title:`${stalls.length-4} smaller stall clusters`,detail:stalls.slice(4).map(s=>`${s.sec} · ${s.st} (${s.rows.length})`).join("; ")});
+    const conn=R.filter(r=>r.status==="Connected"&&r.stage_since&&dayDiff(r.stage_since,a)>14); if(conn.length>=5) out.push({sev:"info",kind:"No meeting yet",title:`${conn.length} contacted leads without a meeting for over 14 days`,detail:`Book meetings or move them to nurture. Largest: ${conn.sort((x,y)=>y.cash_value_inr-x.cash_value_inr).slice(0,4).map(r=>r.name).join(", ")}.`});
+    if(k.coverage_ratio<1.5) out.push({sev:"warn",kind:"Coverage gap",title:`Pipeline coverage ${k.coverage_ratio}x (threshold 1.5x)`,detail:`Weighted open pipeline ${inr(k.weighted_open_pipeline_inr)} vs ${inr(k.cash_target_base_inr-k.cash_collected_inr)} still to collect.`});
+    const hot=R.filter(r=>r.lead_tier==="Hot" && OPEN27.concat(["Attempting"]).includes(r.status) && r.last_touch && dayDiff(r.last_touch,a)>10); if(hot.length) out.push({sev:"info",kind:"Relationship due",title:`${hot.length} Hot leads not touched in 10+ days`,detail:hot.slice(0,5).map(r=>r.name).join(", ")});
+    if(k.plan_cash_to_date_inr && k.cash_collected_inr < k.plan_cash_to_date_inr*0.85) out.push({sev:"bad",kind:"Cash vs plan",title:`Cash ${inr(k.cash_collected_inr)} is more than 15% under plan (${inr(k.plan_cash_to_date_inr)})`,detail:"Trigger: start the collections sprint early."});
+    return out;
+  }
+};
+
+/* ================= charts ================= */
+function lineChart({series, yFmt=v=>String(Math.round(v*100)/100), xLabels, height=230, markX=null, yMax=null, step=false}){
+  const W=640,H=height,L=58,R=14,T=14,B=28; const n=xLabels.length;
+  const ys=series.flatMap(s=>s.values.filter(v=>v!=null)); const raw=yMax ?? Math.max(1,...ys)*1.05;
+  const mag=10**Math.floor(Math.log10(raw/5)), stepV=[1,2,2.5,5,10].map(m=>m*mag).find(s=>raw/s<=5)||10*mag, ticks=Math.ceil(raw/stepV), mx=ticks*stepV;
+  const X=i=> L+(n<=1?0:i*(W-L-R)/(n-1)), Y=v=> T+(H-T-B)*(1-v/mx);
+  let g="";
+  for(let i=0;i<=ticks;i++){ const v=stepV*i, y=Y(v); g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--chart-grid)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${esc(yFmt(v))}</text>`; }
+  const every=Math.max(1,Math.ceil(n/8)); xLabels.forEach((l,i)=>{ if(i%every===0&&(n-1-i>=every*0.6||i===n-1)||(i===n-1)) g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(l)}</text>`; });
+  if(markX!=null) g+=`<line x1="${X(markX)}" x2="${X(markX)}" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  for(const s of series){
+    let d="", started=false, last=null;
+    s.values.forEach((v,i)=>{ if(v==null) return; const x=X(i), y=Y(v); if(!started){ d+=`M${x} ${y}`; started=true; } else { d+= step? `H${x}V${y}` : `L${x} ${y}`; } last={x,y,v}; });
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||2}" ${s.dash?`stroke-dasharray="${s.dash}"`:""} stroke-linejoin="round"/>`;
+    if(last && s.endLabel) g+=`<circle cx="${last.x}" cy="${last.y}" r="3.5" fill="${s.color}"/><text x="${last.x-6}" y="${last.y-8}" text-anchor="end" style="fill:var(--ink);font-weight:600">${esc(yFmt(last.v))}</text>`;
+  }
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map(s=>s.name).join(" vs "))}">${g}</svg></div><div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>`;
+}
+function funnel(rows){ const mx=Math.max(1,...rows.map(r=>r.v)); return `<div class="funnel">${rows.map(r=>`<div class="row ${r.cls||""}"><span>${esc(r.k)}</span><div class="bar"><i style="width:${Math.max(1,r.v/mx*100)}%"></i></div><span class="num" style="text-align:right">${esc(r.f? r.f(r.v): r.v)}</span></div>`).join("")}</div>`; }
+
+/* ================= render ================= */
+const TABS=[["overview","Overview"],["campaigns","Campaigns"],["pipeline","Pipeline"],["tracking","Tracking (MECE)"],["weekly","Weekly & Cash"],["tasks","Tasks"]];
+function render(){
+  if(!S.src||!S.sim) return;
+  $("#ws2027").setAttribute("aria-pressed",S.ws==="2027"); $("#ws2025").setAttribute("aria-pressed",S.ws==="2025");
+  $("#asofCtrl").hidden = S.ws!=="2025"; $("#cpWs").textContent = S.ws==="2027"?"2027 · simulated":"2025 · source";
+  $("#subtitle").textContent = S.ws==="2027" ? `Delhi Fest 2027 · simulated snapshot · today = ${fmtDate(E27.asof)} (Gate 1)` : `CampusFest 2025 · original dataset · as of ${fmtDate(S.asof2025)}`;
+  $("#tabs").innerHTML = TABS.map(([k,l])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${l}</button>`).join("");
+  const scroll=window.scrollY; const fn={overview,campaigns,pipeline,tracking,weekly,tasks}[S.tab];
+  $("#main").innerHTML = banner()+fn(); window.scrollTo(0,scroll); renderSugg();
+}
+function banner(){
+  if(S.ws==="2027") return `<div class="banner sim"><span class="chip warn">Simulated</span><div><b>Delhi Fest 2027 plan, mid-campaign snapshot at ${fmtDate(E27.asof)}.</b> PSU, bank and alumni organisations are anonymised placeholders. Targets come from the strategy model: ${inr(S.sim.model.base_cash_inr)} base, ${inr(S.sim.model.stretch_cash_inr)} stretch, cash cutoff ${fmtDate(S.sim.meta.cash_cutoff)}.</div></div>`;
+  return `<div class="banner"><span class="chip info">Source data</span><div><b>CampusFest 2025 dataset</b>, de-duplicated (${S.src.meta.raw_rows.interactions}→${S.src.meta.dedup_rows.interactions} interactions). Every number uses the latest record on or before the as-of date. <b>Cash received is not in this dataset</b>; confirmed value is not cash.</div></div>`;
+}
+function kpi(lab,val,sub,opt={}){ return `<div class="kpi ${opt.hero?"hero":""}"><span class="lab">${esc(lab)}</span><span class="val">${val}</span>${sub?`<span class="sub">${sub}</span>`:""}${opt.bar!=null?`<div class="bar"><i style="width:${Math.min(100,opt.bar)}%"></i></div>`:""}</div>`; }
+function alertsHtml(list){
+  if(!list.length) return `<div class="empty">No alerts right now.</div>`;
+  return `<div class="alerts">${list.map((a,i)=>`<div class="alert ${a.sev}"><span class="stripe"></span><div><span class="chip ${a.sev==="bad"?"bad":a.sev==="warn"?"warn":"info"}" style="margin-bottom:4px">${esc(a.kind)}</span><b>${esc(a.title)}</b><p>${esc(a.detail)}</p></div><div style="display:grid;gap:6px"><button class="btn sm" data-alert-task="${i}">Create task</button><button class="btn sm ghost" data-alert-ask="${i}">Ask why</button></div></div>`).join("")}</div>`;
+}
+function currentAlerts(){ return S.ws==="2027"? E27.alerts() : E25.alerts(S.asof2025); }
+
+function overview(){
+  if(S.ws==="2027"){
+    const k=E27.kpis(), W=E27.weeks();
+    const labels=W.map(w=>"W"+w.week);
+    const cur=W.findIndex(w=>w.is_current);
+    return `<section class="kpis">
+      ${kpi("Cash collected", inr(k.cash_collected_inr), `Plan to date ${inr(k.plan_cash_to_date_inr)} · <b style="color:${k.cash_vs_plan_pct>=100?"var(--good)":k.cash_vs_plan_pct>=85?"var(--warn)":"var(--bad)"}">${k.cash_vs_plan_pct}% of plan</b>`,{hero:1,bar:k.pct_of_target})}
+      ${kpi("Projected cash at cutoff", inr(k.projected_cash_at_cutoff_inr), `Target ${inr(k.cash_target_base_inr)} · ${pctS(k.projected_cash_at_cutoff_inr,k.cash_target_base_inr)}`)}
+      ${kpi("Signed (cash value)", inr(k.signed_cash_value_inr), `${k.deals_won} won · plan ${inr(k.plan_signed_to_date_inr)}`)}
+      ${kpi("Pipeline coverage", k.coverage_ratio+"x", `Weighted ${inr(k.weighted_open_pipeline_inr)} · threshold 1.5x`)}
+      ${kpi("Overdue + not invoiced", inr(k.overdue_inr), `${k.overdue_invoices} overdue · ${k.won_not_invoiced} won without invoice`)}
+      ${kpi("% contacted", k.pct_contacted+"%", `${k.leads_touched} of ${k.leads_total} leads touched · ${k.pct_quality_AB_of_contacted}% A/B quality`)}
+    </section>
+    <div class="grid2">
+      <section class="card"><h2>Cash collected vs plan <span class="hint">cumulative, by week · ${k.days_to_cutoff} days to cutoff</span></h2>${lineChart({xLabels:labels,yFmt:v=>inr(v),markX:cur,series:[{name:"Plan (base case)",values:W.map(w=>w.plan_cash_cum_inr),color:"var(--chart-plan)",dash:"5 4"},{name:"Actual cash",values:W.map(w=>w.is_past?w.act_cash_cum_inr:null),color:"var(--accent)",width:3,endLabel:1}]})}</section>
+      <section class="card"><h2>Signed value vs plan <span class="hint">cash value of won deals</span></h2>${lineChart({xLabels:labels,yFmt:v=>inr(v),markX:cur,series:[{name:"Plan",values:W.map(w=>w.plan_signed_cum_inr),color:"var(--chart-plan)",dash:"5 4"},{name:"Actual signed",values:W.map(w=>w.is_past?w.act_signed_cum_inr:null),color:"var(--navy)",width:3,endLabel:1}]})}</section>
+    </div>
+    <section class="card"><h2>What needs attention <span class="hint">computed from current data · ${currentAlerts().length} alerts</span></h2><div class="card-b">${alertsHtml(currentAlerts())}</div></section>
+    <section class="card"><h2>Engine scorecard <span class="hint">projection vs each engine's cash target</span></h2><div class="tbl-wrap">${engineTable(true)}</div></section>`;
+  }
+  const a=S.asof2025, k=E25.kpis(a);
+  const days=[]; for(let d="2025-01-15"; d<=a; d=addDays(d,1)) days.push(d);
+  const step=Math.max(1,Math.floor(days.length/60)); const pts=days.filter((d,i)=>i%step===0||d===a);
+  const series=pts.map(d=>{ const o=E25.latestOpps(d), q=E25.latestQual(d), t=E25.target(d); return {d,conf:o.filter(x=>x.stage==="partner_confirmed").length, qual:Object.values(q).filter(x=>x.qualification_status==="qualified").length, tc:t?.confirmed_partnerships_goal??null, tq:t?.qualified_brands_goal??null}; });
+  const labels=pts.map(fmtDate);
+  return `<section class="kpis">
+    ${kpi("Confirmed partnerships", `${k.confirmed_partnerships}<span class="muted" style="font-size:15px"> / ${k.confirmed_goal??"–"}</span>`, `${esc(k.target_version||"no target yet")} · gap ${k.gap_to_confirmed_goal??"–"}`,{hero:1,bar:k.confirmed_goal?pct(k.confirmed_partnerships,k.confirmed_goal):0})}
+    ${kpi("Confirmed value", inr(k.confirmed_value_inr), `${inr(k.confirmed_cash_type_inr)} cash-type · ${inr(k.confirmed_in_kind_inr)} in-kind`)}
+    ${kpi("Cash collected", "Unknown", "No bank-receipt data in the source")}
+    ${kpi("Qualified brands", `${k.qualified_brands}<span class="muted" style="font-size:15px"> / ${k.qualified_goal??"–"}</span>`, `Gap ${k.gap_to_qualified_goal??"–"}`)}
+    ${kpi("Open pipeline", inr(k.open_pipeline_inr), `${k.open_opportunities} open · weighted ${inr(k.weighted_pipeline_inr)}`)}
+    ${kpi("Win rate (closed)", k.win_rate_closed_pct+"%", `${k.lost} lost · ${k.withdrawn} withdrawn`)}
+  </section>
+  <div class="grid2">
+    <section class="card"><h2>Confirmed partnerships vs goal <span class="hint">latest state each day</span></h2>${lineChart({xLabels:labels,step:true,series:[{name:"Goal (target version in force)",values:series.map(s=>s.tc),color:"var(--chart-plan)",dash:"5 4"},{name:"Confirmed",values:series.map(s=>s.conf),color:"var(--accent)",width:3,endLabel:1}]})}</section>
+    <section class="card"><h2>Qualified brands vs goal</h2>${lineChart({xLabels:labels,step:true,series:[{name:"Goal",values:series.map(s=>s.tq),color:"var(--chart-plan)",dash:"5 4"},{name:"Qualified brands",values:series.map(s=>s.qual),color:"var(--navy)",width:3,endLabel:1}]})}</section>
+  </div>
+  <section class="card"><h2>What the data flags <span class="hint">${currentAlerts().length} alerts as of ${fmtDate(a)}</span></h2><div class="card-b">${alertsHtml(currentAlerts())}</div></section>`;
+}
+function engineTable(compact){
+  const E=E27.engines();
+  return `<table><thead><tr><th></th><th>Engine</th><th>Owner</th><th>Status</th><th class="r">Leads</th><th class="r">% contacted</th>${compact?"":`<th class="r">A/B quality</th><th class="r">Meetings</th><th class="r">Proposals</th>`}<th class="r">Committed</th><th class="r">Won</th><th class="r">Win rate</th><th class="r">Signed</th><th class="r">Cash</th><th class="r">Projected</th><th class="r">Target</th><th class="r">Proj. %</th><th>Threshold check</th>${compact?"":`<th class="r">Stuck >14d</th><th class="r">Spent</th><th class="r">Cash / ₹ spent</th><th>Notes</th>`}</tr></thead><tbody>
+  ${E.map(e=>`<tr><td><span class="rag ${e.rag}" title="${e.rag==="g"?"On track":e.rag==="a"?"At risk":"Off track"}"></span></td><td><b>${esc(e.name)}</b></td><td>${esc(e.owner)}</td>
+  <td>${compact?esc(e.status):`<select class="pill-sel" data-camp-status="${e.id}">${["Planned","Live","Scaling","Fixing","Stopped"].map(s=>`<option ${s===e.status?"selected":""}>${s}</option>`).join("")}</select>`}</td>
+  <td class="r num">${e.leads}</td><td class="r num">${e.pct_contacted}%</td>${compact?"":`<td class="r num">${e.pct_quality_AB}%</td><td class="r num">${e.meetings}</td><td class="r num">${e.proposals}</td>`}
+  <td class="r num">${e.committed}</td><td class="r num">${e.won}</td><td class="r num">${e.win_rate_pct}%</td><td class="r num">${inr(e.signed_inr)}</td><td class="r num">${inr(e.cash_inr)}</td><td class="r num">${inr(e.projected_cash_inr)}</td><td class="r num">${inr(e.target_cash_inr)}</td><td class="r num">${e.projection_vs_target_pct}%</td><td class="wrap small"><span class="rag ${e.threshold_rag}"></span> ${esc(e.threshold_check)}</td>
+  ${compact?"":`<td class="r num">${e.stuck_over_14d}</td><td class="r num">${inr(e.spent_inr)} / ${inr(e.budget_inr)}</td><td class="r num">${e.cash_per_rupee_spent??"–"}</td><td><button class="btn sm" data-camp-notes="${e.id}">${e.notes?"Edit note":"Add note"}</button></td>`}</tr>`).join("")}
+  </tbody></table>`;
+}
+function campaigns(){
+  if(S.ws==="2027"){
+    const E=E27.engines(), R=E27.sponsors();
+    const st=s=>R.filter(r=>r[s]).length;
+    return `<section class="card"><h2>Growth engines <span class="hint">status changes save for everyone · RAG = projection vs target (green ≥90%, amber ≥70%)</span></h2><div class="tbl-wrap">${engineTable(false)}</div></section>
+    <div class="grid2">
+      <section class="card"><h2>Money funnel <span class="hint">all engines, records that reached each step</span></h2><div class="card-b">${funnel([
+        {k:"Leads",v:R.length},{k:"Touched",v:st("first_touch")},{k:"Contacted",v:R.filter(r=>E27.connected(r.disposition)).length},{k:"Meeting held",v:st("meeting_date")},{k:"Proposal sent",v:st("proposal_date")},{k:"Committed",v:R.filter(r=>r.committed_date||r.status==="Committed"||r.status==="Won").length},{k:"Won (MOU)",v:R.filter(r=>r.status==="Won").length},{k:"Invoiced",v:R.filter(r=>Number(r.invoice_inr)>0).length},{k:"Paid (any)",v:R.filter(r=>r.received_inr>0).length,cls:"cash"}])}</div></section>
+      <section class="card"><h2>Thresholds that govern each engine</h2><div class="card-b" style="display:grid;gap:10px">${E.map(e=>`<div><b>${esc(e.name)}</b> <span class="rag ${e.rag}"></span><div class="small muted">${esc(e.threshold)}</div></div>`).join("")}</div></section>
+    </div>`;
+  }
+  const C=E25.campaigns(S.asof2025), opps=E25.latestOpps(S.asof2025);
+  return `<section class="card"><h2>Campaign scorecard <span class="hint">as of ${fmtDate(S.asof2025)} · red = ≥10 opportunities and no win</span></h2><div class="tbl-wrap"><table><thead><tr><th></th><th>Campaign</th><th>Channel</th><th>Owner</th><th>Status</th><th class="r">Brands touched</th><th class="r">Attempts</th><th class="r">% contacted</th><th class="r">Meetings</th><th class="r">Qualified</th><th class="r">Opps</th><th class="r">Confirmed</th><th class="r">Lost/withdrawn</th><th class="r">Open</th><th class="r">Win rate</th><th class="r">Confirmed value</th><th class="r">Open pipeline</th><th>Notes</th></tr></thead><tbody>
+  ${C.map(c=>`<tr><td><span class="rag ${c.rag}"></span></td><td><b>${esc(c.campaign)}</b></td><td>${esc(c.channel)}</td><td>${esc(c.owner)}</td><td><select class="pill-sel" data-camp-status="${c.id}">${["Planned","Live","Scaling","Fixing","Stopped"].map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select></td>
+  <td class="r num">${c.brands_touched}</td><td class="r num">${c.attempts}</td><td class="r num">${c.pct_contacted}%</td><td class="r num">${c.meetings_held}</td><td class="r num">${c.qualified_brands}</td><td class="r num">${c.opportunities}</td><td class="r num">${c.confirmed}</td><td class="r num">${c.lost_or_withdrawn}</td><td class="r num">${c.open}</td><td class="r num">${c.win_rate_pct}%</td><td class="r num">${inr(c.confirmed_value_inr)}</td><td class="r num">${inr(c.open_pipeline_inr)}</td><td><button class="btn sm" data-camp-notes="${c.id}">${c.notes?"Edit note":"Add note"}</button></td></tr>`).join("")}
+  </tbody></table></div></section>
+  <div class="grid2">
+    <section class="card"><h2>Opportunity funnel <span class="hint">opportunities that ever reached each stage</span></h2><div class="card-b">${(()=>{ const h=E25.oppHist().filter(x=>x.effective_at<=E25.cut(S.asof2025)); const ever=s=>new Set(h.filter(x=>x.stage===s).map(x=>x.opportunity_id)).size; return funnel([{k:"Opportunities",v:opps.length},{k:"Contacted",v:ever("contacted")},{k:"Proposal sent",v:ever("proposal_sent")},{k:"Negotiating",v:ever("negotiating")},{k:"Confirmed (ever)",v:ever("partner_confirmed")},{k:"Confirmed (now)",v:opps.filter(o=>o.stage==="partner_confirmed").length,cls:"cash"}]); })()}</div></section>
+    <section class="card"><h2>Warm vs cold <span class="hint">grouped by channel type</span></h2><div class="card-b">${(()=>{ const warm=C.filter(c=>["introduction","web_inbound"].includes(c.channel)), cold=C.filter(c=>!["introduction","web_inbound"].includes(c.channel)); const row=(n,g)=>`<tr><td><b>${n}</b></td><td class="r num">${sum(g,c=>c.opportunities)}</td><td class="r num">${sum(g,c=>c.confirmed)}</td><td class="r num">${pctS(sum(g,c=>c.confirmed),sum(g,c=>c.confirmed+c.lost_or_withdrawn))}</td><td class="r num">${inr(sum(g,c=>c.confirmed_value_inr))}</td></tr>`; return `<table><thead><tr><th>Group</th><th class="r">Opps</th><th class="r">Confirmed</th><th class="r">Win rate</th><th class="r">Value</th></tr></thead><tbody>${row("Warm (intro, inbound)",warm)}${row("Cold (email, LinkedIn)",cold)}</tbody></table><p class="small muted" style="margin:8px 0 0">Campaign association is observational: warm leads may simply be better brands.</p>`; })()}</div></section>
+  </div>`;
+}
+function pipeline(){
+  if(S.ws==="2027"){
+    const R=E27.sponsors().filter(r=>OPEN27.concat(["Won"]).includes(r.status));
+    const f=S.filters.p27||{}; const rows=R.filter(r=>(!f.engine||r.engine===f.engine)&&(!f.status||r.status===f.status)).sort((a,b)=>STATUS27.indexOf(b.status)-STATUS27.indexOf(a.status)||b.cash_value_inr-a.cash_value_inr);
+    const cols=["Connected","Meeting held","Proposal sent","Negotiating","Committed","Won"];
+    const sectors=[...new Set(R.map(r=>r.sector))].sort();
+    return `<section class="kpis">${cols.map(c=>{ const g=R.filter(r=>r.status===c); return kpi(c, String(g.length), inr(sum(g,r=>r.cash_value_inr))); }).join("")}</section>
+    <section class="card"><h2>Stall heatmap <span class="hint">open deals with more than 14 days in the current stage, by sector</span></h2><div class="tbl-wrap">${heat(sectors, cols.slice(0,5), (s,c)=>R.filter(r=>r.sector===s&&r.status===c&&r.stage_since&&dayDiff(r.stage_since,E27.asof)>14).length, (s,c)=>R.filter(r=>r.sector===s&&r.status===c).length)}</div></section>
+    <section class="card"><div class="card-h"><h2>Active deals</h2><span class="hint">click a row to edit · ${rows.length} rows</span><div class="spacer"></div><div class="filters">
+      <select data-filter="p27.engine"><option value="">All engines</option>${S.sim.engines.map(e=>`<option value="${e.id}" ${f.engine===e.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select>
+      <select data-filter="p27.status"><option value="">All stages</option>${cols.map(s=>`<option ${f.status===s?"selected":""}>${s}</option>`).join("")}</select></div></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Sponsor</th><th>Engine</th><th>Sector</th><th>Owner</th><th>Stage</th><th class="r">Days in stage</th><th class="r">Ask (cash)</th><th>Tier</th><th>Quality</th><th>MOU</th><th>Payment</th><th>Next action</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr class="click" data-edit-sponsor="${r.id}"><td><b>${esc(r.name)}</b>${r.edited?' <span class="chip acc">edited</span>':""}</td><td>${esc(engName(r.engine))}</td><td>${esc(r.sector)}</td><td>${esc(r.owner)}</td><td>${stChip(r.status)}</td><td class="r num">${r.stage_since?dayDiff(r.stage_since,E27.asof):"–"}</td><td class="r num">${inr(r.cash_value_inr)}</td><td>${esc(r.tier)}</td><td>${esc(r.quality||"–")}</td><td>${esc(r.mou_status||"–")}</td><td>${payChip(r.payment_status)}</td><td>${esc(r.next_action)}</td></tr>`).join("")}
+      </tbody></table></div></section>`;
+  }
+  const a=S.asof2025, O=E25.latestOpps(a), f=S.filters.p25||{};
+  const rows=O.filter(o=>(!f.stage||o.stage===f.stage)&&(!f.camp||o.sponsor_campaign_id===f.camp)&&(!f.ind||o.industry===f.ind)).sort((x,y)=>STAGES25.indexOf(x.stage)-STAGES25.indexOf(y.stage)||y.proposed_value_inr-x.proposed_value_inr);
+  const inds=[...new Set(O.map(o=>o.industry))].sort();
+  return `<section class="kpis">${STAGES25.map(s=>{ const g=O.filter(o=>o.stage===s); return kpi(s.replace("_"," "), String(g.length), inr(sum(g,o=>o.stage==="partner_confirmed"?o.confirmed_value_inr:o.proposed_value_inr))); }).join("")}</section>
+  <section class="card"><h2>Stall heatmap <span class="hint">open opportunities by industry and stage · number = deals over 14 days in stage / all in cell</span></h2><div class="tbl-wrap">${heat(inds, OPEN25, (i,s)=>O.filter(o=>o.industry===i&&o.stage===s&&o.days_in_stage>14).length, (i,s)=>O.filter(o=>o.industry===i&&o.stage===s).length)}</div></section>
+  <section class="card"><div class="card-h"><h2>Opportunities</h2><span class="hint">click a row to change stage or value; saved as a new history version dated ${fmtDate(a)}</span><div class="spacer"></div><div class="filters">
+    <select data-filter="p25.stage"><option value="">All stages</option>${STAGES25.map(s=>`<option ${f.stage===s?"selected":""} value="${s}">${s}</option>`).join("")}</select>
+    <select data-filter="p25.camp"><option value="">All campaigns</option>${S.src.campaigns.map(c=>`<option value="${c.sponsor_campaign_id}" ${f.camp===c.sponsor_campaign_id?"selected":""}>${esc(c.campaign_name)}</option>`).join("")}</select>
+    <select data-filter="p25.ind"><option value="">All industries</option>${inds.map(i=>`<option ${f.ind===i?"selected":""}>${esc(i)}</option>`).join("")}</select></div></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Brand</th><th>Industry</th><th>Campaign</th><th>Owner</th><th>Stage</th><th class="r">Days in stage</th><th class="r">Proposed</th><th class="r">Confirmed</th><th>Type</th></tr></thead><tbody>
+    ${rows.map(o=>`<tr class="click" data-edit-opp="${o.opportunity_id}"><td><b>${esc(o.brand_name)}</b>${o.edited?' <span class="chip acc">edited</span>':""}</td><td>${esc(o.industry)}</td><td>${esc(o.campaign_name)}</td><td>${esc(o.owner_name)}</td><td>${stChip(o.stage)}</td><td class="r num">${o.days_in_stage}</td><td class="r num">${inr(o.proposed_value_inr)}</td><td class="r num">${o.confirmed_value_inr?inr(o.confirmed_value_inr):"–"}</td><td>${esc(o.support_type)}</td></tr>`).join("")}
+    </tbody></table></div></section>`;
+}
+function heat(rowsK, colsK, fStuck, fAll){
+  return `<table class="heat"><thead><tr><th></th>${colsK.map(c=>`<th style="text-align:center">${esc(c.replace("_"," "))}</th>`).join("")}</tr></thead><tbody>${rowsK.map(r=>`<tr><td style="text-align:left"><b>${esc(r)}</b></td>${colsK.map(c=>{ const s=fStuck(r,c), a=fAll(r,c); const bg= s>=3?"var(--bad-soft)": s>0?"var(--warn-soft)":"transparent"; const col= s>=3?"var(--bad)": s>0?"var(--warn)":"var(--muted)"; return `<td style="background:${bg};color:${col}">${a? s+" / "+a : "·"}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+}
+const engName=id=>(S.sim.engines.find(e=>e.id===id)||{}).name||id;
+function stChip(s){ const m={partner_confirmed:"good",Won:"good",lost:"bad",withdrawn:"bad",Lost:"bad","Do not contact":"bad","Deferred to next year":"warn",negotiating:"acc",Negotiating:"acc",Committed:"acc"}; return `<span class="chip ${m[s]||""}">${esc(String(s).replace("_"," "))}</span>`; }
+function payChip(s){ const m={"Paid in full":"good","Part paid":"info","Overdue":"bad","Due":"warn","Invoiced, not due":"","Not invoiced":"","Written off":"bad"}; return `<span class="chip ${m[s]||""}">${esc(s)}</span>`; }
+
+function tracking(){
+  if(S.ws==="2027"){
+    const all=E27.sponsors(), f=S.filters.t27||{};
+    let rows=all.filter(r=>(!f.engine||r.engine===f.engine)&&(!f.disposition||r.disposition===f.disposition)&&(!f.status||r.status===f.status)&&(!f.source||r.source===f.source)&&(!f.q||r.name.toLowerCase().includes(f.q.toLowerCase())));
+    const shown=rows.slice(0,150);
+    const byEng=S.sim.engines.map(e=>{ const rs=all.filter(r=>r.engine===e.id), t=rs.filter(r=>r.first_touch); return {e, att:t.length, conn:t.filter(r=>E27.connected(r.disposition)).length, A:t.filter(r=>r.quality==="A").length,B:t.filter(r=>r.quality==="B").length,C:t.filter(r=>r.quality==="C").length,D:t.filter(r=>r.quality==="D").length, mh:rs.filter(r=>r.disposition==="Meeting held").length}; });
+    return `<div class="grid2">
+      <section class="card"><h2>% contacted by engine <span class="hint">contacted = any "Connected" code or later ÷ leads attempted</span></h2><div class="tbl-wrap"><table><thead><tr><th>Engine</th><th class="r">Attempted</th><th class="r">Contacted</th><th class="r">% contacted</th><th class="r">Meeting held</th></tr></thead><tbody>${byEng.map(x=>`<tr><td>${esc(x.e.name)}</td><td class="r num">${x.att}</td><td class="r num">${x.conn}</td><td class="r num"><b>${pctS(x.conn,x.att)}</b></td><td class="r num">${x.mh}</td></tr>`).join("")}</tbody></table></div></section>
+      <section class="card"><h2>Contact quality mix <span class="hint">A decision maker + budget · B decision maker · C influencer · D no authority</span></h2><div class="tbl-wrap"><table><thead><tr><th>Engine</th><th class="r">A</th><th class="r">B</th><th class="r">C</th><th class="r">D</th><th class="r">A+B share</th></tr></thead><tbody>${byEng.map(x=>{ const t=x.A+x.B+x.C+x.D; return `<tr><td>${esc(x.e.name)}</td><td class="r num">${x.A}</td><td class="r num">${x.B}</td><td class="r num">${x.C}</td><td class="r num">${x.D}</td><td class="r num" style="color:${t&&(x.A+x.B)/t<.4?"var(--bad)":"inherit"}"><b>${pctS(x.A+x.B,t)}</b></td></tr>`; }).join("")}</tbody></table></div></section>
+    </div>
+    <section class="card"><div class="card-h"><h2>Sponsor records · 7 MECE fields</h2><span class="hint">${rows.length} match${rows.length>150?" · showing 150":""} · click to edit</span><div class="spacer"></div><div class="filters">
+      <input type="search" placeholder="Search name" data-filter="t27.q" value="${esc(f.q||"")}">
+      <select data-filter="t27.engine"><option value="">All engines</option>${S.sim.engines.map(e=>`<option value="${e.id}" ${f.engine===e.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select>
+      <select data-filter="t27.source"><option value="">All sources</option>${["Renewal","Warm intro","Alumni","Inbound","Cold outbound"].map(s=>`<option ${f.source===s?"selected":""}>${s}</option>`).join("")}</select>
+      <select data-filter="t27.disposition"><option value="">All dispositions</option>${DISP27.map(s=>`<option ${f.disposition===s?"selected":""}>${esc(s)}</option>`).join("")}</select>
+      <select data-filter="t27.status"><option value="">All statuses</option>${STATUS27.map(s=>`<option ${f.status===s?"selected":""}>${s}</option>`).join("")}</select></div></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Sponsor</th><th>1 Source · channel</th><th>2 Disposition</th><th>3 Quality</th><th>4 Status</th><th class="r">5 Expected cash</th><th>6 MOU</th><th>7 Payment terms · status</th><th>Owner</th></tr></thead><tbody>
+      ${shown.map(r=>{ const exp=r.status==="Won"? r.cash_value_inr*E27.collect(r) : r.cash_value_inr*E27.P(r)*E27.collect(r); return `<tr class="click" data-edit-sponsor="${r.id}"><td><b>${esc(r.name)}</b><div class="small muted">${esc(engName(r.engine))}</div></td><td>${esc(r.source)} · ${esc(r.channel)}</td><td>${esc(r.disposition)}</td><td>${esc(r.quality||"–")}</td><td>${stChip(r.status)}</td><td class="r num">${inr(exp)}<div class="small muted">ask ${inr(r.cash_value_inr)}</div></td><td>${esc(r.mou_status||"–")}</td><td>${r.adv_pct!=null?esc(r.adv_pct+"% adv · "+(r.payment_mode||"")):"–"}<div>${payChip(r.payment_status)}</div></td><td>${esc(r.owner)}</td></tr>`; }).join("")}
+      </tbody></table></div></section>`;
+  }
+  const a=S.asof2025, disp=E25.brandDispositions(a), C=E25.campaigns(a);
+  const counts=groupBy(Object.values(disp),d=>d);
+  return `<div class="banner"><span class="chip warn">Partial</span><div>The 2025 dataset supports fields <b>1 (source/channel)</b>, <b>2 (disposition, rebuilt from the interaction log)</b>, <b>4 (stage)</b> and <b>5 (proposed/confirmed value)</b>. <b>Contact quality, MOU status and payment terms do not exist</b> in it. Switch to the 2027 workspace for all seven.</div></div>
+  <div class="grid2">
+    <section class="card"><h2>% contacted by campaign</h2><div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th class="r">Brands touched</th><th class="r">% contacted</th><th class="r">Meeting held</th></tr></thead><tbody>${C.map(c=>`<tr><td>${esc(c.campaign)}</td><td class="r num">${c.brands_touched}</td><td class="r num"><b>${c.pct_contacted}%</b></td><td class="r num">${c.meetings_held}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="card"><h2>Final disposition per brand <span class="hint">${Object.keys(disp).length} brands touched</span></h2><div class="card-b">${funnel(DISP27.filter(d=>counts[d]).map(d=>({k:d,v:counts[d].length})))}</div></section>
+  </div>`;
+}
+function weekly(){
+  if(S.ws!=="2027") return `<section class="card"><div class="empty">Weekly plan and cash collections exist only in the 2027 workspace. The 2025 dataset has no week plan, invoices or bank receipts.</div></section>`;
+  const W=E27.weeks(), R=E27.sponsors(), won=R.filter(r=>r.status==="Won"&&r.cash_value_inr>0).sort((a,b)=>PAY27.indexOf(b.payment_status)-PAY27.indexOf(a.payment_status)), T=E27.tiers();
+  const vc=(a,p)=>{ if(a==null) return ""; const r=p? a/p : 1; return `style="color:${r>=1?"var(--good)":r>=.85?"var(--warn)":"var(--bad)"};font-weight:600"`; };
+  return `<section class="card"><h2>Week-wise tracker <span class="hint">actuals computed from sponsor records; edit a record and its week updates</span></h2><div class="tbl-wrap"><table><thead><tr><th>Week</th><th>Dates</th><th>Focus</th><th class="r">Touches plan / act</th><th class="r">Meetings plan / act</th><th class="r">Proposals plan / act</th><th class="r">Signed cum. plan / act</th><th class="r">Cash cum. plan / act</th></tr></thead><tbody>
+  ${W.map(w=>`<tr style="${w.is_current?"background:var(--accent-soft)":""}"><td><b>W${w.week}</b>${w.is_current?' <span class="chip acc">now</span>':""}</td><td>${esc(w.label)}</td><td class="wrap small">${esc(w.focus)}</td>
+  <td class="r num">${w.plan_touches} / <span ${vc(w.act_touches,w.plan_touches)}>${w.act_touches??"–"}</span></td><td class="r num">${w.plan_meetings} / <span ${vc(w.act_meetings,w.plan_meetings)}>${w.act_meetings??"–"}</span></td><td class="r num">${w.plan_proposals} / <span ${vc(w.act_proposals,w.plan_proposals)}>${w.act_proposals??"–"}</span></td>
+  <td class="r num">${inr(w.plan_signed_cum_inr)} / <span ${vc(w.act_signed_cum_inr,w.plan_signed_cum_inr)}>${w.act_signed_cum_inr!=null?inr(w.act_signed_cum_inr):"–"}</span></td><td class="r num">${inr(w.plan_cash_cum_inr)} / <span ${vc(w.act_cash_cum_inr,w.plan_cash_cum_inr)}>${w.act_cash_cum_inr!=null?inr(w.act_cash_cum_inr):"–"}</span></td></tr>`).join("")}
+  </tbody></table></div><p class="small muted" style="padding:0 14px 12px;margin:0">The current week is partial (to ${fmtDate(E27.asof)}). From W-3 the team tracks inflow daily.</p></section>
+  <div class="grid2">
+  <section class="card"><h2>Tier inventory <span class="hint">feeds the "slots left" line in every pitch</span></h2><div class="tbl-wrap"><table><thead><tr><th>Tier</th><th class="r">Price</th><th class="r">Slots</th><th class="r">Sold</th><th class="r">On hold</th><th class="r">Left</th></tr></thead><tbody>${T.map(t=>`<tr><td><b>${esc(t.tier)}</b></td><td class="r num">${inr(t.price_inr)}</td><td class="r num">${t.slots}</td><td class="r num">${t.sold}</td><td class="r num">${t.on_hold}</td><td class="r num" style="color:${t.left<=1?"var(--bad)":"inherit"}"><b>${t.left}</b></td></tr>`).join("")}</tbody></table></div></section>
+  <section class="card"><h2>Budget <span class="hint">outreach spend vs plan</span></h2><div class="tbl-wrap"><table><thead><tr><th>Engine</th><th class="r">Budget</th><th class="r">Spent</th><th class="r">Cash so far</th></tr></thead><tbody>${E27.engines().map(e=>`<tr><td>${esc(e.name)}</td><td class="r num">${inr(e.budget_inr)}</td><td class="r num">${inr(e.spent_inr)}</td><td class="r num">${inr(e.cash_inr)}</td></tr>`).join("")}<tr><td><b>Total</b></td><td class="r num"><b>${inr(sum(E27.engines(),e=>e.budget_inr))}</b></td><td class="r num"><b>${inr(sum(E27.engines(),e=>e.spent_inr))}</b></td><td class="r num"><b>${inr(sum(E27.engines(),e=>e.cash_inr))}</b></td></tr></tbody></table></div></section>
+  </div>
+  <section class="card"><h2>Collections <span class="hint">won deals with a cash component · record invoices and payments here</span></h2><div class="tbl-wrap"><table><thead><tr><th>Sponsor</th><th>Owner</th><th class="r">Cash value</th><th>Terms</th><th>Invoiced</th><th>Due</th><th class="r">Received</th><th>Status</th><th></th></tr></thead><tbody>
+  ${won.map(r=>`<tr><td><b>${esc(r.name)}</b><div class="small muted">${esc(engName(r.engine))}</div></td><td>${esc(r.owner)}</td><td class="r num">${inr(r.cash_value_inr)}</td><td>${r.adv_pct!=null?esc(r.adv_pct+"% advance · "+(r.payment_mode||"")):"–"}</td><td>${r.invoiced_date?fmtDate(r.invoiced_date)+" · "+inr(r.invoice_inr):"–"}</td><td>${fmtDate(r.due_date)}</td><td class="r num">${inr(r.received_inr)}</td><td>${payChip(r.payment_status)}</td><td style="display:flex;gap:6px">${!(Number(r.invoice_inr)>0)?`<button class="btn sm" data-invoice="${r.id}">Raise invoice</button>`:""}${r.payment_status!=="Paid in full"&&Number(r.invoice_inr)>0?`<button class="btn sm" data-pay="${r.id}">Record payment</button>`:""}</td></tr>`).join("")}
+  </tbody></table></div></section>`;
+}
+function tasks(){
+  const T=Object.entries(Store.data.tasks).map(([id,t])=>({id,...t})).sort((a,b)=>(a.status==="Done")-(b.status==="Done")||String(a.due_date).localeCompare(String(b.due_date)));
+  const f=S.filters.tk||{}; const rows=T.filter(t=>(!f.owner||t.owner===f.owner)&&(!f.status||t.status===f.status));
+  const owners=[...new Set(T.map(t=>t.owner).filter(Boolean))].sort();
+  return `<section class="card"><div class="card-h"><h2>Tasks</h2><span class="hint">${T.filter(t=>t.status!=="Done").length} open · shared with everyone on this page</span><div class="spacer"></div><div class="filters">
+    <select data-filter="tk.owner"><option value="">All owners</option>${owners.map(o=>`<option ${f.owner===o?"selected":""}>${esc(o)}</option>`).join("")}</select>
+    <select data-filter="tk.status"><option value="">All statuses</option>${["To do","In progress","Done"].map(s=>`<option ${f.status===s?"selected":""}>${s}</option>`).join("")}</select>
+    <button class="btn pri" data-new-task>New task</button></div></div>
+    ${rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Task</th><th>Owner</th><th>Due</th><th>Linked to</th><th>Origin</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(t=>`<tr><td class="wrap"><b style="${t.status==="Done"?"text-decoration:line-through;opacity:.6":""}">${esc(t.title)}</b>${t.rationale?`<div class="small muted">${esc(t.rationale)}</div>`:""}</td><td>${esc(t.owner||"–")}</td><td class="num" style="color:${t.status!=="Done"&&t.due_date&&t.due_date<(S.ws==="2027"?E27.asof:new Date().toISOString().slice(0,10))?"var(--bad)":"inherit"}">${fmtDate(t.due_date)}</td><td>${esc(t.linked_to||"–")}</td><td><span class="chip ${t.created_by==="copilot"?"info":""}">${t.created_by==="copilot"?"Copilot (confirmed)":"Team"}</span></td><td><select class="pill-sel" data-task-status="${t.id}">${["To do","In progress","Done"].map(s=>`<option ${s===t.status?"selected":""}>${s}</option>`).join("")}</select></td><td><button class="btn sm ghost" data-edit-task="${t.id}">Edit</button></td></tr>`).join("")}</tbody></table></div>`
+    : `<div class="empty">No tasks yet. Use <b>New task</b>, the <b>Create task</b> button on any alert, or ask the analyst to draft tasks for you.</div>`}</section>`;
+}
+
+/* ================= drawers / forms ================= */
+function openDrawer(html){ $("#drawerPanel").innerHTML=html; $("#drawer").hidden=false; }
+function closeDrawer(){ $("#drawer").hidden=true; }
+function oppForm(id){
+  const o=E25.latestOpps(S.asof2025).find(x=>x.opportunity_id===id); if(!o) return;
+  const hist=E25.oppHist().filter(h=>h.opportunity_id===id).sort((a,b)=>a.effective_at.localeCompare(b.effective_at));
+  openDrawer(`<div class="card-h" style="padding:0;border:0"><h2 style="font-family:var(--f-display);margin:0">${esc(o.brand_name)}</h2><div class="spacer"></div><button class="btn sm" data-close>Close</button></div>
+  <p class="small muted" style="margin:0">${esc(o.opportunity_name)} · ${esc(o.campaign_name)} · ${esc(o.industry)}</p>
+  <form class="form" id="oppForm"><div class="row2"><label>Stage<select id="f_stage">${STAGES25.map(s=>`<option ${s===o.stage?"selected":""} value="${s}">${s}</option>`).join("")}</select></label><label>Value (₹)<input id="f_val" type="number" min="0" step="5000" value="${o.proposed_value_inr}"></label></div>
+  <label>Effective date (new history version)<input id="f_eff" type="date" value="${S.asof2025}" min="2025-01-15" max="2025-04-20"></label>
+  <p class="small muted" style="margin:0">Saving adds a full-state version like the source data, so as-of views before this date are unchanged.</p>
+  <div style="display:flex;gap:8px"><button class="btn pri" type="submit">Save version</button><button class="btn" type="button" data-close>Cancel</button></div></form>
+  <section><h3 style="font-size:13px;margin:8px 0">History</h3><div class="tbl-wrap"><table><thead><tr><th>Effective</th><th>Stage</th><th class="r">Proposed</th><th class="r">Confirmed</th><th>Source</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${fmtDate(h.effective_at.slice(0,10))}</td><td>${esc(h.stage)}</td><td class="r num">${inr(h.proposed_value_inr)}</td><td class="r num">${inr(h.confirmed_value_inr)}</td><td>${String(h.history_id).startsWith("EDIT")?'<span class="chip acc">edit</span> <button class="btn sm ghost" data-del-version="'+esc(h.history_id)+'">Undo</button>':"source"}</td></tr>`).join("")}</tbody></table></div></section>`);
+  $("#oppForm").onsubmit=async e=>{ e.preventDefault(); const st=$("#f_stage").value, v=Number($("#f_val").value)||0, eff=$("#f_eff").value||S.asof2025; await saveOppVersion(o,st,v,eff); closeDrawer(); toast("Saved new version for "+o.brand_name); };
+}
+async function saveOppVersion(o,stage,value,eff){
+  const id="EDIT-"+Date.now().toString(36);
+  const n=Object.keys(Store.data.oppVersions).length;
+  const rec={history_id:id,opportunity_id:o.opportunity_id,brand_id:o.brand_id,stage,proposed_value_inr:value,confirmed_value_inr:stage==="partner_confirmed"?value:0,owner_id:o.owner_id,owner_name:o.owner_name,effective_at:eff+"T23:"+String(10+Math.min(49,n)).padStart(2,"0")+":00",edited_at:new Date().toISOString()};
+  return Store.set("oppVersions",id,rec);
+}
+function sponsorForm(id){
+  const r=E27.sponsors().find(x=>x.id===id); if(!r) return;
+  const sel=(k,opts,v)=>`<select id="s_${k}"><option value="">–</option>${opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  openDrawer(`<div class="card-h" style="padding:0;border:0"><h2 style="font-family:var(--f-display);margin:0">${esc(r.name)}</h2><div class="spacer"></div><button class="btn sm" data-close>Close</button></div>
+  <p class="small muted" style="margin:0">${esc(engName(r.engine))} · ${esc(r.sector)}${r.sub_sector?" · "+esc(r.sub_sector):""} · owner ${esc(r.owner)} · lead tier ${esc(r.lead_tier)}${r.alumni_link?" · alumni link":""}</p>
+  <form class="form" id="spForm">
+    <div class="row2"><label>1 Source${sel("source",["Renewal","Warm intro","Alumni","Inbound","Cold outbound"],r.source)}</label><label>Channel${sel("channel",["Email","Call","LinkedIn","WhatsApp","Office visit"],r.channel)}</label></div>
+    <div class="row2"><label>2 Disposition${sel("disposition",DISP27,r.disposition)}</label><label>3 Contact quality${sel("quality",QUAL,r.quality)}</label></div>
+    <div class="row2"><label>4 Status${sel("status",STATUS27,r.status)}</label><label>Owner<input id="s_owner" value="${esc(r.owner)}"></label></div>
+    <div class="row2"><label>5 Ask (₹)<input id="s_ask" type="number" min="0" step="5000" value="${r.ask}"></label><label>Support type${sel("support_type",["cash","in_kind"],r.support_type)}</label></div>
+    <div class="row2"><label>6 MOU status${sel("mou_status",MOU27,r.mou_status)}</label><label>Advance %<input id="s_adv_pct" type="number" min="0" max="100" step="10" value="${r.adv_pct??""}"></label></div>
+    <div class="row2"><label>7 Invoice amount (₹)<input id="s_invoice_inr" type="number" min="0" step="1000" value="${r.invoice_inr??""}"></label><label>Received (₹)<input id="s_received_inr" type="number" min="0" step="1000" value="${r.received_inr||""}"></label></div>
+    <div class="row2"><label>Invoice due date<input id="s_due_date" type="date" value="${r.due_date??""}"></label><label>Payment mode${sel("payment_mode",["NEFT","Cheque","PO-linked after invoice"],r.payment_mode)}</label></div>
+    <label>Next action<input id="s_next_action" value="${esc(r.next_action||"")}"></label>
+    <p class="small muted" style="margin:0">Changes date-stamp to ${fmtDate(E27.asof)} (simulated today): stage changes reset days-in-stage; Won sets the MOU date; a new payment sets the received date.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button>${r.edited?`<button class="btn ghost" type="button" data-revert-sponsor="${r.id}">Revert to baseline</button>`:""}</div>
+  </form>
+  <div class="small muted">Dates: first touch ${fmtDate(r.first_touch)} · meeting ${fmtDate(r.meeting_date)} · proposal ${fmtDate(r.proposal_date)} · committed ${fmtDate(r.committed_date)} · MOU ${fmtDate(r.mou_date)} · invoiced ${fmtDate(r.invoiced_date)} · paid ${fmtDate(r.received_date)}</div>`);
+  $("#spForm").onsubmit=async e=>{ e.preventDefault();
+    const v=k=>$("#s_"+k).value; const ch={};
+    for(const k of ["source","channel","disposition","quality","status","owner","support_type","mou_status","payment_mode","next_action","due_date"]){ const x=v(k)||null; if(x!==(r[k]??null)) ch[k]=x; }
+    for(const k of ["ask","adv_pct","invoice_inr","received_inr"]){ const x=v(k)===""?null:Number(v(k)); if(x!==(r[k]??null) && !(k==="received_inr"&&!x&&!r[k])) ch[k]=x; }
+    await applySponsorChange(r.id,ch); closeDrawer(); toast("Saved "+r.name);
+  };
+}
+async function applySponsorChange(id, ch){
+  const base=S.sim.sponsors.find(x=>x.id===id); if(!base) throw new Error("No sponsor "+id);
+  const cur=E27.sponsors().find(x=>x.id===id); const a=E27.asof; const f={...(Store.data.sponsorOv[id]?.fields||{}), ...ch};
+  if(ch.status && ch.status!==cur.status){ f.stage_since=a; if(ch.status==="Won"&&!cur.mou_date) f.mou_date=a; if(ch.status==="Committed"&&!cur.committed_date) f.committed_date=a; if(ch.status==="Proposal sent"&&!cur.proposal_date) f.proposal_date=a; if(ch.status==="Meeting held"&&!cur.meeting_date) f.meeting_date=a; }
+  if(ch.support_type) f.cash_share = ch.support_type==="in_kind"?0:1;
+  if(ch.invoice_inr && !cur.invoiced_date) f.invoiced_date=a;
+  if(ch.received_inr!=null && ch.received_inr!==cur.received_inr) f.received_date=a;
+  if(ch.disposition && ch.disposition!=="Not attempted" && !cur.first_touch) f.first_touch=a;
+  f.last_touch=a;
+  return Store.set("sponsorOv",id,{fields:f,updated_at:new Date().toISOString()});
+}
+function taskForm(id, preset){
+  const t=id? Store.data.tasks[id] : (preset||{});
+  openDrawer(`<div class="card-h" style="padding:0;border:0"><h2 style="font-family:var(--f-display);margin:0">${id?"Edit task":"New task"}</h2><div class="spacer"></div><button class="btn sm" data-close>Close</button></div>
+  <form class="form" id="tkForm"><label>Title<input id="t_title" required value="${esc(t.title||"")}"></label>
+  <div class="row2"><label>Owner<input id="t_owner" value="${esc(t.owner||"")}" list="ownersList"></label><label>Due date<input id="t_due" type="date" value="${esc(t.due_date||"")}"></label></div>
+  <datalist id="ownersList">${[...new Set(S.sim.sponsors.map(r=>r.owner).concat(S.src.brands.map(b=>b.owner_name)))].map(o=>`<option value="${esc(o)}">`).join("")}</datalist>
+  <div class="row2"><label>Linked to<input id="t_link" value="${esc(t.linked_to||"")}"></label><label>Status<select id="t_status">${["To do","In progress","Done"].map(s=>`<option ${s===(t.status||"To do")?"selected":""}>${s}</option>`).join("")}</select></label></div>
+  <label>Why (insight it came from)<textarea id="t_why" rows="3">${esc(t.rationale||"")}</textarea></label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">Save task</button><button class="btn" type="button" data-close>Cancel</button>${id?`<button class="btn ghost" type="button" data-del-task="${id}" style="color:var(--bad)">Delete</button>`:""}</div></form>`);
+  $("#tkForm").onsubmit=async e=>{ e.preventDefault(); const tid=id||uid("t"); const obj={...(id?Store.data.tasks[id]:{}), title:$("#t_title").value.trim(), owner:$("#t_owner").value.trim(), due_date:$("#t_due").value||null, linked_to:$("#t_link").value.trim()||null, status:$("#t_status").value, rationale:$("#t_why").value.trim()||null, workspace:t.workspace||S.ws, created_by:t.created_by||"team", created_at:t.created_at||new Date().toISOString()}; await Store.set("tasks",tid,obj); closeDrawer(); toast("Task saved"); };
+}
+function notesForm(id){
+  const cur=Store.data.campaignOv[id]||{};
+  openDrawer(`<div class="card-h" style="padding:0;border:0"><h2 style="font-family:var(--f-display);margin:0">Campaign note</h2><div class="spacer"></div><button class="btn sm" data-close>Close</button></div>
+  <form class="form" id="cnForm"><label>Note (decision, reason, next review)<textarea id="cn_t" rows="5">${esc(cur.notes||"")}</textarea></label>${S.ws==="2027"?`<label>Spent so far (₹)<input id="cn_spent" type="number" min="0" step="500" value="${E27.engines().find(e=>e.id===id)?.spent_inr??""}"></label>`:""}<div style="display:flex;gap:8px"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
+  $("#cnForm").onsubmit=async e=>{ e.preventDefault(); const o={...cur, notes:$("#cn_t").value.trim()}; if($("#cn_spent")) o.spent_inr=Number($("#cn_spent").value)||0; await Store.set("campaignOv",id,o); closeDrawer(); toast("Saved"); };
+}
+
+/* ================= events ================= */
+document.addEventListener("click", async e=>{
+  const t=e.target.closest("button,[data-edit-opp],[data-edit-sponsor],[data-close]"); if(!t) return;
+  const d=t.dataset;
+  if(d.tab){ S.tab=d.tab; render(); return; }
+  if(t.id==="ws2027"||t.id==="ws2025"){ const w=t.id.slice(2); if(w!==S.ws){ S.ws=w; if(!CP.turns.length) cpWelcome(); else cpAppend("sys",esc(`Switched to the ${w==="2027"?"2027 simulated":"2025 source"} workspace. New questions use it.`)); } render(); return; }
+  if("close" in d){ closeDrawer(); return; }
+  if(d.editOpp){ oppForm(d.editOpp); return; }
+  if(d.editSponsor){ sponsorForm(d.editSponsor); return; }
+  if(d.campNotes){ notesForm(d.campNotes); return; }
+  if("newTask" in d){ taskForm(null); return; }
+  if(d.editTask){ taskForm(d.editTask); return; }
+  if(d.delTask){ await Store.del("tasks",d.delTask); closeDrawer(); toast("Task deleted"); return; }
+  if(d.delVersion){ await Store.del("oppVersions",d.delVersion); closeDrawer(); toast("Edit undone"); return; }
+  if(d.revertSponsor){ await Store.del("sponsorOv",d.revertSponsor); closeDrawer(); toast("Reverted to baseline"); return; }
+  if(d.alertTask){ const a=currentAlerts()[Number(d.alertTask)]; if(a) taskForm(null,{title:"Fix: "+a.title, rationale:a.kind+" — "+a.detail, linked_to:a.kind, due_date:S.ws==="2027"?addDays(E27.asof,3):null}); return; }
+  if(d.alertAsk){ const a=currentAlerts()[Number(d.alertAsk)]; if(a){ openCopilot(); ask(`Why is this happening and what should we do? Alert: "${a.title}" (${a.kind}).`); } return; }
+  if(d.invoice){ const r=E27.sponsors().find(x=>x.id===d.invoice); const adv=(r.adv_pct||100)/100; await applySponsorChange(r.id,{invoice_inr:Math.round(r.cash_value_inr*(r.adv_pct?adv:1)), due_date:addDays(E27.asof,r.segment==="PSU"?30:10)}); toast("Invoice raised for "+r.name); return; }
+  if(d.pay){ const r=E27.sponsors().find(x=>x.id===d.pay); paymentForm(r); return; }
+  if(d.prop){ handleProposal(d.prop, d.act); return; }
+  if(d.sugg!=null){ ask(t.textContent); return; }
+});
+$("#resetBtn").addEventListener("click",()=>{
+  const n=Object.keys(Store.data.oppVersions).length+Object.keys(Store.data.sponsorOv).length+Object.keys(Store.data.campaignOv).length;
+  openDrawer(`<div class="card-h" style="padding:0;border:0"><h2 style="font-family:var(--f-display);margin:0">Reset edits</h2><div class="spacer"></div><button class="btn sm" data-close>Close</button></div>
+  <p style="margin:0">This removes <b>${n}</b> saved data edits (opportunity versions, sponsor changes, campaign status and notes) for everyone, and returns both workspaces to the original datasets. Tasks are kept.</p>
+  <div class="confirm-bar"><span>This cannot be undone.</span><div class="spacer"></div><button class="btn sm" data-close>Cancel</button><button class="btn sm pri" id="resetGo" style="background:var(--bad);border-color:var(--bad)">Reset ${n} edits</button></div>`);
+  $("#resetGo").onclick=async()=>{ $("#resetGo").disabled=true; await Store.resetEdits(); closeDrawer(); toast("Edits removed: original data restored"); };
+});
+function paymentForm(r){
+  openDrawer(`<div class="card-h" style="padding:0;border:0"><h2 style="font-family:var(--f-display);margin:0">Record payment</h2><div class="spacer"></div><button class="btn sm" data-close>Close</button></div>
+  <p class="small muted" style="margin:0">${esc(r.name)} · invoiced ${inr(r.invoice_inr)} · received so far ${inr(r.received_inr)}</p>
+  <form class="form" id="payForm"><label>Amount received now (₹)<input id="p_amt" type="number" min="1" step="1000" value="${Math.max(0,(r.invoice_inr||0)-(r.received_inr||0))}" required></label><div style="display:flex;gap:8px"><button class="btn pri" type="submit">Record</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
+  $("#payForm").onsubmit=async e=>{ e.preventDefault(); const amt=Number($("#p_amt").value)||0; await applySponsorChange(r.id,{received_inr:(r.received_inr||0)+amt}); closeDrawer(); toast("Payment recorded: "+inr(amt)); };
+}
+document.addEventListener("change", async e=>{
+  const t=e.target, d=t.dataset;
+  if(t.id==="asof"){ S.asof2025=t.value||"2025-04-20"; render(); return; }
+  if(d.filter){ const [g,k]=d.filter.split("."); S.filters[g]={...(S.filters[g]||{}),[k]:t.value}; render(); return; }
+  if(d.campStatus){ await Store.set("campaignOv",d.campStatus,{...(Store.data.campaignOv[d.campStatus]||{}),status:t.value,status_changed_at:new Date().toISOString()}); toast("Status: "+t.value); return; }
+  if(d.taskStatus){ await Store.set("tasks",d.taskStatus,{...Store.data.tasks[d.taskStatus],status:t.value}); return; }
+});
+document.addEventListener("input", e=>{ const t=e.target; if(t.dataset.filter && t.type==="search"){ clearTimeout(t._d); t._d=setTimeout(()=>{ const [g,k]=t.dataset.filter.split("."); S.filters[g]={...(S.filters[g]||{}),[k]:t.value}; render(); const el=document.querySelector(`[data-filter="${t.dataset.filter}"]`); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length);} },250); } });
+$("#drawer").addEventListener("click",e=>{ if(e.target===$("#drawer")||e.target.matches("[data-close]")) closeDrawer(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
+
+/* ================= copilot ================= */
+const CP={ turns:[], sample:null, ctl:null, proposals:{}, pendingIds:[], busy:false, toolsOk:true };
+const COVERAGE={
+  "2025":{ has:["brands (180, industry, owner)","contacts (270, job title)","6 campaigns (channel, owner, planned dates)","950 de-duplicated interactions (sent, delivered, replies classified positive/neutral/not_interested/wrong_contact, meetings booked/held, opt-outs, intros, inbound)","433 brand-qualification versions","58 opportunities (originating campaign, cash or in_kind)","228 opportunity-history versions (stage, proposed and confirmed value)","2 target versions (launch 15 Jan: 40 qualified / 20 confirmed; revised 15 Mar: 55 / 28)","3 sponsor-to-attendee activations (association only)","team edits made in this app (new opportunity versions)"],
+    missing:["cash received / bank receipts","invoices, payment terms, MOU status","contact quality grades","loss or withdrawal reasons","campaign cost or spend","PSU or bank sponsors","alumni links","causal impact of activations"],
+    rules:["Use the latest version on or before the as-of date; never sum history states","confirmed_value_inr is not cash","Campaign association is observational, not causal","Positive reply ≠ qualified ≠ confirmed"] },
+  "2027":{ has:["513 simulated sponsor records with the 7 MECE fields (source, channel, disposition, quality, status, ask/support type, MOU, payment terms/status) and stage dates","6 growth engines with owner, budget, spend, cash target, thresholds","13-week plan (touches, meetings, proposals, cumulative signed and cash targets)","tier inventory","invoices and payments received","team edits made in this app"],
+    missing:["real organisation names (anonymised)","events after the snapshot date 31 Jan 2027","reasons behind lost/deferred deals beyond status","actual sponsor budgets","per-touch activity logs (only first/last touch and stage dates)"],
+    rules:["All 2027 data is SIMULATED for planning; say so","Today in this workspace is 2027-01-31 (end of W-7, Gate 1)","Cash counts only received_inr; signed is not cash","Projected cash = cash + outstanding won × collection rate + open × P(stage) × quality multiplier × collection rate"] }
+};
+function rulesTurn(){
+  return `You are the Growth Analyst embedded in the "Sponsorship Growth Center", a dashboard for a Delhi college festival's sponsorship team. The goal is maximising sponsorship CASH collected before the festival.
+The app has two workspaces: "2025" = the original CampusFest 2025 sponsor dataset (real source data for this exercise, synthetic brands); "2027" = a SIMULATED Delhi Fest 2027 campaign snapshot (today = 31 Jan 2027). The user is currently viewing workspace "${S.ws}"${S.ws==="2025"?` with as-of date ${S.asof2025}`:""}. Answer for that workspace unless the user names the other.
+
+HOW TO WORK
+- Get every number from the tools. Never estimate, recall or invent figures, names or dates. Use the calculate tool for any arithmetic you report (sums, differences, ratios, what-ifs).
+- If a question might need data that may not exist, call data_coverage first. If the data cannot answer, say so plainly ("The data can't answer this because …"), name what is missing, and suggest how to capture it. Do not substitute generic marketing knowledge.
+- Separate evidence from assumption. Label hypotheses as hypotheses. Note small samples (e.g. n<5).
+- To act, use propose_task or propose_record_change. These only draft a card; the user must click Confirm. Never claim something was saved; say "drafted for your confirmation".
+- Keep follow-ups in context: reuse the filters, entities and workspace from earlier turns.
+- For "what if" or "can we still hit" questions use what_if (2027). For how-to and pitch questions use get_playbook and say it is the team's plan, not data.
+- The datasets are a starting point, not a limit. You may add your own creative ideas or expert judgement when useful, but mark each one "Idea (not from data)" and never present it as a finding.
+- Prefer few, targeted tool calls (you have only a handful of rounds): get_kpis or get_alerts first, then one breakdown or list_records with filters and fields.
+
+ANSWER FORMAT (markdown, concise, under ~180 words unless asked for more)
+**Answer:** one or two sentences with the key number(s).
+**Evidence:** short bullets citing the figures and which tool/table they came from (record ids or names where useful).
+**Assumptions / limits:** only if any.
+**Confidence:** High / Medium / Low, with the reason.
+**Next step:** optional; offer to draft tasks when an action is clear.
+Use ₹ with Indian lakh notation (₹1.5L = ₹150,000).${CP.toolsOk?"":`
+
+DATA SNAPSHOT (tools are unavailable in this view, so answer only from this; say when it is not enough):
+${JSON.stringify({kpis:S.ws==="2025"?E25.kpis(S.asof2025):E27.kpis(), breakdown:S.ws==="2025"?E25.campaigns(S.asof2025):E27.engines().map(e=>({name:e.name,leads:e.leads,won:e.won,committed:e.committed,signed_inr:e.signed_inr,cash_inr:e.cash_inr,projected_cash_inr:e.projected_cash_inr,target_cash_inr:e.target_cash_inr,stuck_over_14d:e.stuck_over_14d})), alerts:currentAlerts(), coverage:COVERAGE[S.ws]})}`}`;
+}
+function cpAppend(role, html, cls=""){ const el=document.createElement("div"); el.className="msg "+role+" "+cls; el.innerHTML=html; $("#cpMsgs").append(el); $("#cpMsgs").scrollTop=$("#cpMsgs").scrollHeight; return el; }
+function md(t){
+  const lines=esc(t).split("\n"); let out="", inList=false, tbl=[];
+  const inline=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  const flushT=()=>{ if(!tbl.length) return; const rows=tbl.filter(r=>!/^\s*\|?\s*:?-{2,}/.test(r)).map(r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>inline(c.trim()))); out+=`<div class="tbl-wrap"><table><thead><tr>${rows[0].map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; tbl=[]; };
+  for(const l of lines){
+    if(/^\s*\|.*\|\s*$/.test(l)){ if(inList){out+="</ul>";inList=false;} tbl.push(l); continue; } else flushT();
+    const m=l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
+    if(m){ if(!inList){ out+="<ul>"; inList=true; } out+=`<li>${inline(m[1])}</li>`; continue; }
+    if(inList){ out+="</ul>"; inList=false; }
+    const h=l.match(/^#{1,4}\s+(.*)/); if(h){ out+=`<p><b>${inline(h[1])}</b></p>`; continue; }
+    if(l.trim()) out+=`<p>${inline(l)}</p>`;
+  }
+  flushT(); if(inList) out+="</ul>"; return out;
+}
+function safeCalc(expr){
+  if(/\d,\d\d(?!\d)|\d,\d{3}(?!\d)/.test(String(expr)) && !/[a-z]\(/i.test(String(expr))) throw new Error("Remove thousands separators: write 4885042, not 48,85,042");
+  const s=String(expr).replace(/₹/g,"").replace(/\s+/g,""); if(!/^[0-9+\-*/().,%^a-z]*$/i.test(s)) throw new Error("Only numbers, + - * / ^ ( ) and round/min/max/abs/sqrt are allowed; no thousands separators");
+  let i=0; const eat=c=>{ if(s[i]===c){i++;return true;} return false; };
+  const num=()=>{ const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i); if(!m) throw new Error("Expected a number at position "+i+" (write 4885042, not 48,85,042)"); i+=m[0].length; return parseFloat(m[0]); };
+  const fns={round:(a,b=0)=>Math.round(a*10**b)/10**b,min:Math.min,max:Math.max,abs:Math.abs,sqrt:Math.sqrt};
+  const factor=()=>{ if(eat("-")) return -factor(); if(eat("+")) return factor(); if(eat("(")){ const v=expr0(); if(!eat(")")) throw new Error("Missing )"); return v; }
+    const m=s.slice(i).match(/^(round|min|max|abs|sqrt)\(/); if(m){ i+=m[0].length; const args=[expr0()]; while(eat(",")) args.push(expr0()); if(!eat(")")) throw new Error("Missing )"); return fns[m[1]](...args); }
+    let v=num(); if(eat("%")) v=v/100; return v; };
+  const power=()=>{ let v=factor(); while(eat("^")) v=v**factor(); return v; };
+  const term=()=>{ let v=power(); for(;;){ if(eat("*")) v*=power(); else if(eat("/")) v/=power(); else return v; } };
+  const expr0=()=>{ let v=term(); for(;;){ if(eat("+")) v+=term(); else if(eat("-")) v-=term(); else return v; } };
+  const v=expr0(); if(i<s.length) throw new Error("Unexpected '"+s[i]+"' at "+i); return Math.round(v*1e6)/1e6;
+}
+function entityRows(ws, entity, asof){
+  if(entity==="tasks") return Object.entries(Store.data.tasks).map(([id,t])=>({id,...t}));
+  if(ws==="2025"){
+    const a=asof||S.asof2025, disp=E25.brandDispositions(a), q=E25.latestQual(a);
+    switch(entity){
+      case "opportunities": return E25.latestOpps(a).map(o=>({opportunity_id:o.opportunity_id,brand_id:o.brand_id,brand_name:o.brand_name,industry:o.industry,campaign:o.campaign_name,owner:o.owner_name,stage:o.stage,proposed_value_inr:o.proposed_value_inr,confirmed_value_inr:o.confirmed_value_inr,support_type:o.support_type,days_in_stage:o.days_in_stage,stage_effective:o.effective_at.slice(0,10),created:o.created_at?.slice(0,10),edited_in_app:o.edited}));
+      case "brands": return S.src.brands.map(b=>({brand_id:b.brand_id,brand_name:b.brand_name,industry:b.industry,owner:b.owner_name,qualification:q[b.brand_id]?.qualification_status||null,qualification_source:q[b.brand_id]?E25.campName(q[b.brand_id].sponsor_campaign_id):null,disposition:disp[b.brand_id]||"Not attempted"}));
+      case "campaigns": return E25.campaigns(a);
+      case "interactions": return E25.inter(a).map(i=>({...i,brand_name:E25.brandMap()[i.brand_id]?.brand_name,campaign:E25.campName(i.sponsor_campaign_id)}));
+      case "qualification_history": return S.src.qualification.filter(x=>x.effective_at<=E25.cut(a)).map(x=>({...x,brand_name:E25.brandMap()[x.brand_id]?.brand_name}));
+      case "opportunity_history": return E25.oppHist().filter(h=>h.effective_at<=E25.cut(a)).map(h=>({...h,brand_name:E25.brandMap()[h.brand_id]?.brand_name}));
+      case "targets": return S.src.targets; case "activations": return S.src.activations; case "contacts": return S.src.contacts;
+    }
+  } else {
+    switch(entity){
+      case "sponsors": return E27.sponsors().map(r=>({...r,engine_name:engName(r.engine),days_in_stage:r.stage_since?dayDiff(r.stage_since,E27.asof):null}));
+      case "engines": case "campaigns": return E27.engines();
+      case "weeks": return E27.weeks(); case "tiers": return E27.tiers();
+    }
+  }
+  throw new Error(`Unknown entity "${entity}" for workspace ${ws}. 2025: opportunities, brands, campaigns, interactions, qualification_history, opportunity_history, targets, activations, contacts, tasks. 2027: sponsors, engines, weeks, tiers, tasks.`);
+}
+function matchFilter(row, filters){
+  for(const [k,cond] of Object.entries(filters||{})){
+    const v=row[k]; const c=(cond&&typeof cond==="object"&&!Array.isArray(cond))? cond : {op:Array.isArray(cond)?"in":"eq",value:cond};
+    const x=c.value;
+    const ok={eq:()=>String(v).toLowerCase()===String(x).toLowerCase(), ne:()=>String(v).toLowerCase()!==String(x).toLowerCase(), gt:()=>Number(v)>Number(x), gte:()=>Number(v)>=Number(x), lt:()=>Number(v)<Number(x), lte:()=>Number(v)<=Number(x), in:()=>(Array.isArray(x)?x:[x]).map(s=>String(s).toLowerCase()).includes(String(v).toLowerCase()), contains:()=>String(v??"").toLowerCase().includes(String(x).toLowerCase()), exists:()=> x? v!=null&&v!=="" : v==null||v===""}[c.op||"eq"];
+    if(!ok) throw new Error("Unknown op "+c.op); if(!ok()) return false;
+  }
+  return true;
+}
+const wsArg = i => (String(i.workspace||S.ws)==="2025"?"2025":"2027");
+function breakdown(ws, dim, asof){
+  if(ws==="2025"){
+    const a=asof||S.asof2025;
+    if(dim==="campaign") return E25.campaigns(a);
+    const O=E25.latestOpps(a); const key={industry:o=>o.industry,owner:o=>o.owner_name,stage:o=>o.stage,support_type:o=>o.support_type}[dim];
+    if(dim==="disposition"){ const d=Object.values(E25.brandDispositions(a)); return Object.entries(groupBy(d,x=>x)).map(([k,v])=>({disposition:k,brands:v.length})); }
+    if(!key) throw new Error("2025 dimensions: campaign, industry, owner, stage, support_type, disposition");
+    return Object.entries(groupBy(O,key)).map(([k,rs])=>{ const cf=rs.filter(r=>r.stage==="partner_confirmed"), cl=rs.filter(r=>["partner_confirmed","lost","withdrawn"].includes(r.stage)), op=rs.filter(r=>OPEN25.includes(r.stage)); return {[dim]:k,opportunities:rs.length,confirmed:cf.length,lost_or_withdrawn:cl.length-cf.length,open:op.length,win_rate_pct:pct(cf.length,cl.length),confirmed_value_inr:sum(cf,r=>r.confirmed_value_inr),open_pipeline_inr:sum(op,r=>r.proposed_value_inr),avg_days_in_stage_open:op.length?Math.round(sum(op,r=>r.days_in_stage)/op.length):null,stages:Object.fromEntries(Object.entries(groupBy(rs,r=>r.stage)).map(([s,g])=>[s,g.length]))}; });
+  }
+  if(dim==="engine") return E27.engines();
+  if(dim==="week") return E27.weeks();
+  const R=E27.sponsors(); const keys=["sector","segment","owner","status","source","channel","quality","mou_status","payment_status","disposition","lead_tier","tier"]; if(!keys.includes(dim)) throw new Error("2027 dimensions: engine, week, "+keys.join(", "));
+  return Object.entries(groupBy(R,r=>r[dim]??"(blank)")).map(([k,rs])=>{ const t=rs.filter(r=>r.first_touch), won=rs.filter(r=>r.status==="Won"), lost=rs.filter(r=>["Lost","Deferred to next year"].includes(r.status)), op=rs.filter(r=>OPEN27.includes(r.status)); return {[dim]:k,records:rs.length,touched:t.length,pct_contacted:pct(t.filter(r=>E27.connected(r.disposition)).length,t.length),open:op.length,committed:rs.filter(r=>r.status==="Committed").length,won:won.length,lost_or_deferred:lost.length,win_rate_pct:pct(won.length,won.length+lost.length),signed_inr:sum(won,r=>r.cash_value_inr),cash_inr:sum(rs,r=>r.received_inr),weighted_open_inr:Math.round(sum(op,r=>r.cash_value_inr*E27.P(r))),stuck_over_14d:op.filter(r=>r.stage_since&&dayDiff(r.stage_since,E27.asof)>14).length}; });
+}
+const PLAYBOOK={
+  label:"Strategy guidance from the team's plan (not data). Cite as guidance.",
+  psu:{why_they_pay:"Employer branding for campus hiring, national-mission themes (energy transition, Digital India, Make in India), visibility with 1 lakh+ youth",budget_owner:"Corporate Communications or HR-campus budget, NOT CSR (CSR rules exclude sponsorship for marketing benefit)",route:"Formal letter -> office meeting in formals -> we draft their internal approval note -> GM/Director approval -> PO / work order",timing:"Approvals take 6-8 weeks; Q4 (Jan-Mar) budget-use window is an assumption to confirm",cash_rule:"Ask for 50% advance against LOI/PO; PO-linked payment after the fest misses the cutoff",fallback:"If <8 meetings by W-10: route via alumni insiders, cut ask to Rs1-1.5L, offer stall + branding bundle"},
+  bank:{why_they_pay:"Customer acquisition: on-spot student accounts, cards, UPI activation, education loans, financial-literacy session",route:"Branch manager near campus + zonal marketing; on-ground account-opening stall as the hook",category_exclusivity:"Only one bank slot: use it as FOMO"},
+  fomo:{script:"Open every mail and meeting with the live tier card ('Platinum: 1 of 3 left; banking category taken'); name signed peers in the same sector only with their permission; slot held 7 days on 50% advance",rule:"Never invent a filled slot: the tier inventory table is the only source",early_bird:"10% off if paid before W-6"},
+  alumni:{plan:"Six regions (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, abroad); Delhi meetup in W-10 with brochure; invite to fest and campus",events:"Alumni cricket match and alumni-founder panel at the fest, each with a brandable sponsor slot",kpis:"Intros per week >=6; intro->meeting >=50%"},
+  meeting:{kit:"Formal dress; printed brochure + one-page sector-specific proposal; last year's branding report; draft approval note (PSUs); invoice template",booking:"Email the PA + call; cluster visits by metro line (Lodhi Road/CGO, Nehru Place, Gurugram Cyber City)"},
+  nurture:{cadence:"Mail -> call (day 3) -> pitch (day 5-7) -> proposal (day 10) -> follow-up every 4 days",not_this_year:"Thank-you note, the fest's branding report in March, festive greeting, early-bird offer in September"},
+  branding_report:{deadline:"Within 14 days of the fest",contents:"Photos of every branded asset, stall footfall, social reach and impressions, on-ground leads (accounts opened, samples), media mentions, renewal offer"},
+  collections:{rules:"Invoice within 48 h of MOU; any invoice unpaid at 15 days gets a call from the sponsorship head; from W-3 track inflow daily; TDS may be deducted, so track gross and net; confirm GST/TDS treatment with the accounts office"},
+  rejected:{mass_cold_email:"Cap at 10% effort: 2025 cold channels won 0 of 33",media_cash_at_1_25L:"2025: all 6 lost at that price; barter only",in_kind_toward_goal:"Goal is cash",csr_route:"Excluded by CSR rules for marketing-benefit sponsorship",early_title_auction:"Defer to W-7 until 2-3 competing bids exist"}
+};
+function whatIf(i){
+  const R=E27.sponsors(), sp={...S.sim.model.stage_probability, ...(i.stage_probability||{})}, ex=new Set((i.exclude_engines||[]).map(String)), mult=i.engine_multiplier||{};
+  const coll=r=> i.collection_rate!=null? Math.max(0,Math.min(1,Number(i.collection_rate))) : E27.collect(r);
+  const P=r=>{ const p=Number(sp[r.status])||0, q=r.quality? S.sim.model.quality_multiplier[r.quality]:1, t=(r.segment==="PSU"&&!["Committed","Won"].includes(r.status))?(S.sim.model.psu_time_factor??1):1; return Math.min(.95,p*q*t); };
+  const proj=(rs,Pf,cf)=>{ const cash=sum(rs,r=>r.received_inr), won=sum(rs.filter(r=>r.status==="Won"),r=>Math.max(0,r.cash_value_inr-(r.received_inr||0))*cf(r)), open=sum(rs.filter(r=>OPEN27.includes(r.status)),r=>r.cash_value_inr*Pf(r)*cf(r)); return {cash,won_outstanding_expected:won,open_expected:open,total:cash+won+open}; };
+  const base=proj(R,r=>E27.P(r),r=>E27.collect(r));
+  const perEng={}; let scen={cash:0,won_outstanding_expected:0,open_expected:0,total:0};
+  for(const e of S.sim.engines){ const rs=R.filter(r=>r.engine===e.id); let p= proj(rs,P,coll);
+    if(ex.has(e.id)) p={cash:p.cash,won_outstanding_expected:0,open_expected:0,total:p.cash};
+    const m=Number(mult[e.id]??1); p={...p,won_outstanding_expected:p.won_outstanding_expected*m,open_expected:p.open_expected*m,total:p.cash+(p.won_outstanding_expected+p.open_expected)*m};
+    perEng[e.id+" "+e.name]=Math.round(p.total); for(const k in scen) scen[k]+=p[k]; }
+  let extra=0; for(const d of (i.extra_deals||[])) extra+=(Number(d.count)||1)*(Number(d.cash_value_inr)||0)*(d.p_close!=null?Number(d.p_close):1)*(i.collection_rate!=null?Number(i.collection_rate):.85);
+  scen.total+=extra; const target=S.sim.model.base_cash_inr;
+  return {assumptions_applied:i, base_projection_inr:Math.round(base.total), scenario_projection_inr:Math.round(scen.total), scenario_parts:{cash_already_collected:Math.round(scen.cash),won_outstanding_expected:Math.round(scen.won_outstanding_expected),open_pipeline_expected:Math.round(scen.open_expected),extra_deals_expected:Math.round(extra)}, by_engine_inr:perEng, target_inr:target, scenario_gap_to_target_inr:Math.round(target-scen.total), note:"Model estimate from simulated 2027 data; probabilities are planning assumptions, not forecasts."};
+}
+function toolsDef(){
+  const ws={type:"string",enum:["2025","2027"],description:"Workspace; defaults to the one the user is viewing"};
+  return [
+    {name:"get_kpis",description:"Headline metrics for a workspace (targets vs actual, value, pipeline, win rate, % contacted; 2027 adds cash collected, plan to date, projection, coverage, overdue). 2025 accepts as_of (YYYY-MM-DD between 2025-01-15 and 2025-04-20).",inputSchema:{type:"object",properties:{workspace:ws,as_of:{type:"string"}}},
+      execute:i=>wsArg(i)==="2025"? E25.kpis(i.as_of||S.asof2025) : E27.kpis()},
+    {name:"get_breakdown",description:"Metrics grouped by one dimension. 2025: campaign, industry, owner, stage, support_type, disposition. 2027: engine, week, sector, segment, owner, status, source, channel, quality, mou_status, payment_status, disposition, lead_tier, tier.",inputSchema:{type:"object",properties:{workspace:ws,dimension:{type:"string"},as_of:{type:"string"}},required:["dimension"]},
+      execute:i=>breakdown(wsArg(i),String(i.dimension),i.as_of)},
+    {name:"list_records",description:"Rows from a table with optional filters, chosen fields, sort and limit (max 60 rows returned; total count always given). filters: {field: value} or {field: {op: eq|ne|gt|gte|lt|lte|in|contains|exists, value}}. Use to find specific deals, brands, invoices or tasks, and to count.",inputSchema:{type:"object",properties:{workspace:ws,entity:{type:"string",description:"2025: opportunities, brands, campaigns, interactions, qualification_history, opportunity_history, targets, activations, contacts, tasks. 2027: sponsors, engines, weeks, tiers, tasks"},filters:{type:"object"},fields:{type:"array",items:{type:"string"}},sort_by:{type:"string"},descending:{type:"boolean"},limit:{type:"number"},as_of:{type:"string"}},required:["entity"]},
+      execute:i=>{ let rows=entityRows(wsArg(i),String(i.entity),i.as_of).filter(r=>matchFilter(r,i.filters)); const total=rows.length;
+        if(i.sort_by){ const k=String(i.sort_by), dir=i.descending?-1:1; rows=[...rows].sort((a,b)=>(a[k]>b[k]?1:a[k]<b[k]?-1:0)*dir); }
+        const lim=Math.min(60,Number(i.limit)||25); let out=rows.slice(0,lim);
+        const ent=String(i.entity), DEF={sponsors:["id","name","engine_name","segment","sector","owner","source","channel","disposition","quality","status","days_in_stage","ask","cash_value_inr","tier","mou_status","adv_pct","payment_mode","invoice_inr","received_inr","due_date","payment_status","lead_tier","alumni_link","next_action"],interactions:["interaction_id","attempt_id","brand_name","campaign","channel","event_type","outcome","occurred_at"]};
+        const fl=(Array.isArray(i.fields)&&i.fields.length)? i.fields.map(String) : DEF[ent]; if(fl) out=out.map(r=>Object.fromEntries(fl.map(f=>[f,r[f]])));
+        const numeric={}; if(total) for(const f of ["proposed_value_inr","confirmed_value_inr","ask","cash_value_inr","received_inr","invoice_inr"]) if(rows[0] && f in rows[0]) numeric["sum_"+f]=sum(rows,r=>r[f]);
+        let res={total_matching:total, returned:out.length, sums_over_all_matching:numeric, rows:out};
+        while(JSON.stringify(res).length>28000 && res.rows.length>1){ res.rows=res.rows.slice(0,Math.floor(res.rows.length*0.7)); res.returned=res.rows.length; res.note="Rows trimmed to fit the 32 KB tool limit; narrow with filters or fields to see more."; }
+        return res; }},
+    {name:"what_if",description:"2027 only. Recompute projected cash at the 11 Mar cutoff under changed assumptions: exclude_engines (ids E1-E6, e.g. assume PSU desk E2 lands nothing more), stage_probability (override, e.g. {\"Proposal sent\":0.1}), collection_rate (0-1, applies to all), engine_multiplier ({E2:0.5}), extra_deals ([{label,count,cash_value_inr,p_close}]). Returns base vs scenario projection and the gap to target.",inputSchema:{type:"object",properties:{exclude_engines:{type:"array",items:{type:"string"}},stage_probability:{type:"object"},collection_rate:{type:"number"},engine_multiplier:{type:"object"},extra_deals:{type:"array",items:{type:"object"}}}},
+      execute:i=>whatIf(i)},
+    {name:"get_playbook",description:"Strategy guidance from the team's sponsorship plan (NOT data): pitch angles and routes for PSUs and banks, FOMO / tier-scarcity script, alumni programme, office-meeting kit, relationship nurture cadence, branding report contents, collections rules, rejected ideas. topic: psu, bank, fomo, alumni, meeting, nurture, branding_report, collections, rejected, all.",inputSchema:{type:"object",properties:{topic:{type:"string"}}},
+      execute:i=>{ const t=String(i.topic||"all").toLowerCase(); return t==="all"? PLAYBOOK : (PLAYBOOK[t]? {[t]:PLAYBOOK[t], label:"Strategy guidance, not data"} : {error:"Unknown topic", topics:Object.keys(PLAYBOOK)}); }},
+    {name:"get_alerts",description:"Current diagnostic alerts (stalls, off-track engines, collection risk, price mismatch, target gaps) computed from live data.",inputSchema:{type:"object",properties:{workspace:ws,as_of:{type:"string"}}},
+      execute:i=>wsArg(i)==="2025"? E25.alerts(i.as_of||S.asof2025) : E27.alerts()},
+    {name:"calculate",description:"Exact arithmetic. Supports + - * / ^ ( ), percentages like 15%, and round(x,d), min, max, abs, sqrt. Use for every number you derive. Write plain numbers without thousands separators (4885042, or 48.85e5); commas only separate function arguments.",inputSchema:{type:"object",properties:{expression:{type:"string"}},required:["expression"]},
+      execute:i=>({expression:i.expression,result:safeCalc(i.expression)})},
+    {name:"data_coverage",description:"What data exists and what does NOT exist in a workspace, plus the rules for reading it. Call before answering anything that may need missing data.",inputSchema:{type:"object",properties:{workspace:ws}},
+      execute:i=>({workspace:wsArg(i),...COVERAGE[wsArg(i)],as_of: wsArg(i)==="2025"?S.asof2025:E27.asof})},
+    {name:"propose_task",description:"Draft a task card for the user to confirm (nothing is saved until they click Confirm). Use for concrete follow-ups with an owner and due date.",inputSchema:{type:"object",properties:{title:{type:"string"},owner:{type:"string"},due_date:{type:"string",description:"YYYY-MM-DD"},linked_to:{type:"string"},rationale:{type:"string",description:"The evidence behind it"},expected_impact_inr:{type:"number"}},required:["title","rationale"]},
+      execute:i=>{ const id=uid("p"); CP.proposals[id]={kind:"task",data:{title:String(i.title),owner:i.owner?String(i.owner):"",due_date:i.due_date?String(i.due_date):null,linked_to:i.linked_to?String(i.linked_to):null,rationale:String(i.rationale||""),expected_impact_inr:Number(i.expected_impact_inr)||null}}; CP.pendingIds.push(id); return {status:"drafted, awaiting user confirmation",proposal_id:id}; }},
+    {name:"propose_record_change",description:"Draft a data change for the user to confirm. 2025: entity 'opportunity' (record_id = opportunity_id; fields stage, value_inr). 2027: entity 'sponsor' (record_id = S-number; fields status, disposition, quality, ask, mou_status, owner, next_action, invoice_inr, received_inr) or entity 'campaign' (record_id = campaign/engine id; field status: Planned|Live|Scaling|Fixing|Stopped).",inputSchema:{type:"object",properties:{workspace:ws,entity:{type:"string"},record_id:{type:"string"},changes:{type:"object"},reason:{type:"string"}},required:["entity","record_id","changes","reason"]},
+      execute:i=>{ const w=wsArg(i), ent=String(i.entity), rid=String(i.record_id); let label;
+        if(ent==="opportunity"){ const o=E25.latestOpps(S.asof2025).find(x=>x.opportunity_id===rid); if(!o) throw new Error("No opportunity "+rid); label=o.brand_name; }
+        else if(ent==="sponsor"){ const r=S.sim.sponsors.find(x=>x.id===rid); if(!r) throw new Error("No sponsor "+rid); label=r.name; }
+        else if(ent==="campaign"){ const c=S.src.campaigns.find(x=>x.sponsor_campaign_id===rid)||S.sim.engines.find(x=>x.id===rid); if(!c) throw new Error("No campaign "+rid); label=c.campaign_name||c.name; }
+        else throw new Error("entity must be opportunity, sponsor or campaign");
+        const id=uid("p"); CP.proposals[id]={kind:"change",data:{workspace:w,entity:ent,record_id:rid,label,changes:i.changes||{},reason:String(i.reason||"")}}; CP.pendingIds.push(id); return {status:"drafted, awaiting user confirmation",proposal_id:id,record:label}; }},
+  ];
+}
+function proposalCard(id){
+  const p=CP.proposals[id]; if(!p) return "";
+  if(p.kind==="task"){ const d=p.data; return `<div class="proposal" id="pc-${id}"><span class="ttl">Draft task</span><div><b>${esc(d.title)}</b></div><div class="small">${d.owner?"Owner "+esc(d.owner)+" · ":""}${d.due_date?"Due "+fmtDate(d.due_date)+" · ":""}${d.expected_impact_inr?"Impact "+inr(d.expected_impact_inr):""}</div><div class="small muted">${esc(d.rationale)}</div><div class="acts"><button class="btn sm pri" data-prop="${id}" data-act="ok">Confirm</button><button class="btn sm" data-prop="${id}" data-act="edit">Edit first</button><button class="btn sm ghost" data-prop="${id}" data-act="no">Reject</button></div></div>`; }
+  const d=p.data; return `<div class="proposal" id="pc-${id}"><span class="ttl">Draft change · ${esc(d.entity)} ${esc(d.record_id)}</span><div><b>${esc(d.label)}</b></div><div class="small">${Object.entries(d.changes).map(([k,v])=>`${esc(k)} → <b>${esc(v)}</b>`).join(" · ")}</div><div class="small muted">${esc(d.reason)}</div><div class="acts"><button class="btn sm pri" data-prop="${id}" data-act="ok">Confirm</button><button class="btn sm ghost" data-prop="${id}" data-act="no">Reject</button></div></div>`;
+}
+async function handleProposal(id, act){
+  const p=CP.proposals[id]; const card=$("#pc-"+id); if(!p||!card) return;
+  if(act==="no"){ card.innerHTML=`<span class="small muted">Rejected: nothing was saved.</span>`; CP.turns.push({role:"user",content:"[System note: the user REJECTED the drafted "+p.kind+".]"}); delete CP.proposals[id]; return; }
+  if(act==="edit" && p.kind==="task"){ taskForm(null,{...p.data,created_by:"copilot"}); card.innerHTML=`<span class="small muted">Opened in the task editor. It is saved only when you press Save task.</span>`; delete CP.proposals[id]; return; }
+  let ok=false;
+  if(p.kind==="task"){ ok=await Store.set("tasks",uid("t"),{...p.data,status:"To do",workspace:S.ws,created_by:"copilot",created_at:new Date().toISOString()}); }
+  else { const d=p.data;
+    try{
+      if(d.entity==="opportunity"){ const o=E25.latestOpps(S.asof2025).find(x=>x.opportunity_id===d.record_id); ok=await saveOppVersion(o, d.changes.stage||o.stage, Number(d.changes.value_inr??d.changes.proposed_value_inr??o.proposed_value_inr), S.asof2025); }
+      else if(d.entity==="sponsor"){ const ch={...d.changes}; for(const k of ["ask","invoice_inr","received_inr","adv_pct"]) if(k in ch) ch[k]=Number(ch[k]); ok=await applySponsorChange(d.record_id,ch); }
+      else if(d.entity==="campaign"){ ok=await Store.set("campaignOv",d.record_id,{...(Store.data.campaignOv[d.record_id]||{}),status:String(d.changes.status),status_changed_at:new Date().toISOString()}); }
+    }catch(e){ toast("Could not apply: "+e.message); }
+  }
+  card.innerHTML= ok? `<span class="small" style="color:var(--good)"><b>Confirmed and saved.</b> The dashboard has updated.</span>` : `<span class="small" style="color:var(--bad)">Not saved.</span>`;
+  if(ok) CP.turns.push({role:"user",content:`[System note: the user CONFIRMED the drafted ${p.kind}; it is now saved.]`});
+  delete CP.proposals[id];
+}
+const SUGG={"2027":["Where are we vs the cash target?","Why is the PSU desk behind and what should we do?","Which won deals have no invoice yet? Draft tasks to fix it.","What is our % contacted and quality mix by engine?","If the PSU desk lands nothing more, can we still reach ₹48.9L?","Draft a FOMO pitch for a bank using our live tier slots"],
+  "2025":["How many partnerships were confirmed vs the goal on 20 Mar 2025?","Which campaign has the best win rate?","Where is the bottleneck in the pipeline?","How much cash did Mosaic Mobility actually pay?","Why were the Media deals lost?","Compare warm vs cold channels."]};
+function renderSugg(){ if(CP.turns.length>2){ $("#cpSugg").innerHTML=""; return; } $("#cpSugg").innerHTML=SUGG[S.ws].map(s=>`<button data-sugg>${esc(s)}</button>`).join(""); }
+function cpWelcome(){ $("#cpMsgs").innerHTML=""; cpAppend("bot",md(`I answer from the live data on this page, run the arithmetic exactly, and tell you when the data can't answer. I can also draft tasks or record changes for you to confirm.\n\nCurrent workspace: **${S.ws==="2027"?"2027 Delhi plan (simulated)":"2025 source data"}**.`)); }
+async function ask(q){
+  q=String(q||"").trim(); if(!q||CP.busy) return;
+  if(CP.sample===null){ cpAppend("bot",md("The AI analyst isn't available here. In the Claude app it needs you signed in; on a web deployment the server needs GEMINI_API_KEY or ANTHROPIC_API_KEY set (see the README). Every dashboard number and alert still works.")); return; }
+  CP.busy=true; $("#cpSend").disabled=true; $("#cpStop").hidden=false; $("#cpInput").value="";
+  cpAppend("user",esc(q)); CP.turns.push({role:"user",content:q});
+  const bubble=cpAppend("bot",`<span class="muted">Thinking…</span>`); const used=[]; CP.pendingIds=[];
+  CP.ctl=new AbortController();
+  const tools=toolsDef().map(t=>({...t, execute:(inp,ctx)=>{ used.push(t.name); bubble.innerHTML=`<span class="muted">Checking data: ${esc([...new Set(used)].join(", "))}…</span>`; return t.execute(inp||{},ctx); }}));
+  const turns=CP.turns.slice(-14); if(turns[0].role!=="user") turns.shift();
+  try{
+    const res=await CP.sample([{role:"user",content:rulesTurn()},...turns],{tools:CP.toolsOk?tools:undefined,signal:CP.ctl.signal,modelTier:"default",onText:({text})=>{ bubble.innerHTML=md(lastRound(text)); $("#cpMsgs").scrollTop=$("#cpMsgs").scrollHeight; }});
+    const final=lastRound(res.text);
+    bubble.innerHTML=md(final)+(used.length?`<div class="tools">Data used: ${esc([...new Set(used)].join(", "))}</div>`:"")+(res.truncated?`<div class="tools">Answer cut short; ask for less at a time.</div>`:"");
+    CP.turns.push({role:"assistant",content:final+(used.length?`\n[tools used: ${[...new Set(used)].join(", ")}]`:"")});
+    for(const id of CP.pendingIds) bubble.insertAdjacentHTML("afterend",proposalCard(id));
+  }catch(e){
+    const msg={cancelled:"Stopped.",not_granted:"The analyst needs your permission to use Claude. Allow it when asked, or the dashboard still works without it.",rate_limited:"Too many requests right now; try again in a minute.",tools_unavailable:"This view can't run data tools, so I won't answer without them.",session_expired:"Please sign in again.",refused:"I can't help with that request."}[e?.code]||"Something went wrong reaching Claude. Try again.";
+    bubble.innerHTML=(e?.text?md(lastRound(e.text)):"")+`<div class="tools">${esc(msg)}</div>`;
+    if(e?.code==="tools_unavailable") CP.toolsOk=false;
+    CP.turns.pop();
+  }finally{ CP.busy=false; $("#cpSend").disabled=false; $("#cpStop").hidden=true; $("#cpMsgs").scrollTop=$("#cpMsgs").scrollHeight; renderSugg(); }
+}
+function lastRound(t){ const parts=String(t).split(/\n\s*\n(?=\*\*Answer)/); return parts.length>1? parts.slice(-1)[0] : t; }
+$("#cpForm").addEventListener("submit",e=>{ e.preventDefault(); ask($("#cpInput").value); });
+$("#cpInput").addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); ask($("#cpInput").value); } });
+$("#cpStop").onclick=()=>CP.ctl?.abort();
+$("#cpClear").onclick=()=>{ CP.turns=[]; CP.proposals={}; cpWelcome(); renderSugg(); };
+function openCopilot(){ $("#copilot").classList.add("open"); $("#cpClose").hidden=false; }
+$("#fab").onclick=openCopilot; $("#cpClose").onclick=()=>{ $("#copilot").classList.remove("open"); $("#cpClose").hidden=true; };
+
+/* ================= web mode (Vercel): same contract as claude.use("sample") ================= */
+function coerceArgs(v){
+  if(typeof v==="string" && /^\s*[\[{]/.test(v)){ try{ return coerceArgs(JSON.parse(v)); }catch(e){ return v; } }
+  if(Array.isArray(v)) return v.map(coerceArgs);
+  if(v && typeof v==="object"){ const o={}; for(const [k,x] of Object.entries(v)) o[k]=coerceArgs(x); return o; }
+  return v;
+}
+function makeWebSample(info){
+  const MAX_ROUNDS=7;
+  const fn=async(input,opts={})=>{
+    const system=input[0].content, msgs=input.slice(1).map(t=>({role:t.role,content:t.content}));
+    const defs=(opts.tools||[]).map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema||{type:"object",properties:{}}}));
+    const sig=opts.signal; let text="";
+    for(let round=0; round<MAX_ROUNDS; round++){
+      const final= round===MAX_ROUNDS-1;
+      let r;
+      try{ r=await fetch("api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({system,messages:msgs,tools:defs,final}),signal:sig}); }
+      catch(e){ throw sig?.aborted? {code:"cancelled",message:"stopped",text} : {code:"upstream_error",message:String(e.message||e),text}; }
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok) throw {code:j.code||(r.status===429?"rate_limited":"upstream_error"),message:j.error||("HTTP "+r.status),text:text||undefined};
+      if(j.text){ text+=(text?"\n\n":"")+j.text; opts.onText?.({text,delta:j.text}); }
+      if(!j.tool_calls?.length) return {text, truncated:j.stop==="max_tokens", modelTierApplied:info.model};
+      msgs.push({role:"assistant",content:j.text||"",tool_calls:j.tool_calls,raw:j.raw,provider:j.provider});
+      const results=[];
+      for(const c of j.tool_calls){
+        const t=(opts.tools||[]).find(x=>x.name===c.name); let out;
+        try{ if(!t) throw new Error("Unknown tool "+c.name); out=await t.execute(coerceArgs(c.input||{}),{signal:sig}); }catch(e){ out="Error: "+(e?.message||e); }
+        let s= typeof out==="string"? out : JSON.stringify(out); if(s===undefined) s="null"; if(s.length>32000) s=s.slice(0,32000)+"…(truncated)";
+        results.push({id:c.id,name:c.name,output:s});
+      }
+      msgs.push({role:"tool",results});
+      if(sig?.aborted) throw {code:"cancelled",message:"stopped",text};
+    }
+    return {text,truncated:true};
+  };
+  fn.limits=async()=>({maxPromptBytes:262144,tools:{maxCount:16}});
+  fn.info=info;
+  return fn;
+}
+
+/* ================= boot ================= */
+(async function boot(){
+  $("#asof").value=S.asof2025; $("#asof").min="2025-01-15"; $("#asof").max="2025-04-20";
+  try{
+    const [a,b]=await Promise.all([fetch("source2025.json").then(r=>r.json()),fetch("plan2027.json").then(r=>r.json())]);
+    S.src=a; S.sim=b;
+  }catch(e){ $("#main").innerHTML=`<div class="card"><div class="empty">Could not load the data files (source2025.json, plan2027.json). Reload the page to try again.</div></div>`; return; }
+  cpWelcome(); render();
+  Store.init();
+  try{
+    if(IN_CLAUDE){ CP.sample = await window.claude.use("sample"); if(CP.sample){ const lim=await CP.sample.limits().catch(()=>null); if(lim && !lim.tools) CP.toolsOk=false; } }
+    else { const r=await fetch("api/chat",{cache:"no-store"}).catch(()=>null); const j=r&&r.ok? await r.json().catch(()=>null) : null; CP.sample = j&&j.configured? makeWebSample(j) : null; if(CP.sample) $("#cpWs").title=`Model: ${j.provider} · ${j.model}`; }
+  }catch(e){ CP.sample=null; }
+  if(!CP.sample){ $("#cpSend").title="AI analyst unavailable in this view"; }
+})();
+</script>
+
+</body></html>

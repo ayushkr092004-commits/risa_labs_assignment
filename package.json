@@ -1,0 +1,14 @@
+{
+  "name": "sponsorship-growth-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sponsorship growth command center for a Delhi college festival: funnel analytics, campaign and task management, and an embedded AI growth analyst grounded in the data.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && node scripts/dev-server.js",
+    "test": "node scripts/build.js && node tests/api.test.js && node tests/app.test.js",
+    "data": "python3 data/scripts/prep2025.py \"data/raw/Sponsor Dataset.xlsx\" public/source2025.json && python3 data/scripts/sim2027.py public/source2025.json public/plan2027.json"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": { "playwright": "^1.47.0" }
+}

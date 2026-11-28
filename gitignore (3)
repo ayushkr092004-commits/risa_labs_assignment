@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.vercel/
+.data/
+__pycache__/
+*.pyc
+.DS_Store
+test-results/
